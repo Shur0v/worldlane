@@ -1,0 +1,4 @@
+.managed-issue-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.managed-issue-grid h2{font-size:24px;margin-top:15px}
+.managed-issue-grid p{font-size:14px;margin-top:10px}
+@media(max-width:900px){.managed-issue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

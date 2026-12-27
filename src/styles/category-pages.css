@@ -1,0 +1,889 @@
+.category-page {
+  background: var(--paper);
+  color: var(--ink);
+}
+.category-page section[id],
+.category-page div[id] {
+  scroll-margin-top: 80px;
+}
+.category-top-showcase {
+  padding-top: 24px;
+}
+.category-divider {
+  height: 1px;
+  background: var(--rule);
+  margin-top: 40px;
+}
+.category-hero {
+  padding-block: 48px;
+}
+.category-hero h1 {
+  font: 400 48px/1.1 var(--font-display);
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.category-subnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 24px 0 48px;
+}
+.category-subnav > button {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+}
+.category-topics-next {
+  transform: scaleX(-1);
+}
+.category-topic-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+  overflow-x: auto;
+  flex: 1;
+}
+.category-topic-track :is(a, button[aria-pressed]) {
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 400 14px/24px var(--font-serif);
+}
+.category-topic-track :is(a[aria-current], button[aria-pressed="true"]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.category-hero--people .category-topic-track {
+  justify-content: safe center;
+}
+.category-hero--people { padding-bottom: 0; }
+.category-hero--people .feature-byline { line-height: 16.36px; }
+.category-featured .feature-story h3, .people-page .magazine-section .feature-story h3 { line-height: 1.4; }
+.category-hero .category-divider {
+  margin-top: 48px;
+}
+.fashion-cover {
+  position: relative;
+  aspect-ratio: 1300/616;
+  overflow: hidden;
+}
+.fashion-cover-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.fashion-cover-image {
+  height: 100%;
+}
+.fashion-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #061322cc);
+  pointer-events: none;
+}
+.category-watermark {
+  position: absolute;
+  z-index: 1;
+  top: 40px;
+  right: 40px;
+  width: 129px;
+  height: 42px;
+  background: white;
+  mask: url("/images/branding/worldlane-logo.svg") center/contain no-repeat;
+}
+.fashion-cover-copy {
+  position: absolute;
+  z-index: 1;
+  left: 3.385%;
+  bottom: 9%;
+  width: 40%;
+  color: white;
+  pointer-events: none;
+}
+.fashion-cover-copy p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 400 16px/24px var(--font-display);
+  margin-bottom: 32px;
+}
+.fashion-cover-copy p span {
+  padding-left: 16px;
+  border-left: 1px solid white;
+  font: 400 18px/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 1.96px;
+}
+.fashion-cover-copy h2 {
+  font: 400 40px/1.3 var(--font-display);
+}
+.fashion-cover-copy button {
+  pointer-events: auto;
+  text-align: left;
+}
+.fashion-cover .hero-pagination {
+  z-index: 2;
+  bottom: 12px;
+}
+.people-cover-layers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.people-cover-layers > span {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  font: 400 clamp(40px, 8.65vw, 166px)/1 var(--font-display);
+  color: var(--on-banner);
+  text-align: center;
+  white-space: nowrap;
+}
+.people-cover-cutout {
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+}
+.category-page .editorial-image-button {
+  position: relative;
+}
+.editorial-image-layer {
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+}
+.category-page .editorial-byline,
+.category-page .feature-byline {
+  font-family: var(--font-sans);
+}
+.category-page .editorial-read {
+  font-family: var(--font-sans);
+}
+.fashion-intro-section,
+.fashion-spotlight-section {
+  padding-bottom: 75px;
+}
+.fashion-intro-grid {
+  display: grid;
+  grid-template-columns: 616fr 301fr 301fr;
+  gap: 41px;
+}
+.fashion-intro-grid > * {
+  min-width: 0;
+  position: relative;
+}
+.fashion-intro-grid > * + *::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  background: var(--rule);
+  top: 0;
+  bottom: 0;
+  left: -21px;
+}
+.fashion-intro-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.fashion-intro-lead > .editorial-card {
+  flex: 1;
+}
+.fashion-intro-lead .editorial-image {
+  aspect-ratio: 616/589;
+}
+.fashion-intro-lead .editorial-showcase-space {
+  height: 168px;
+}
+.fashion-intro-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fashion-intro-stack .editorial-card + .editorial-card {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.fashion-short-photo .editorial-image {
+  aspect-ratio: 301/220;
+}
+.fashion-tall-photo .editorial-image {
+  aspect-ratio: 301/360;
+}
+.fashion-intro-stack h3 {
+  -webkit-line-clamp: 2;
+}
+.fashion-intro-stack .editorial-read {
+  padding-top: 40px;
+}
+.fashion-spotlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.fashion-spotlight-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.fashion-spotlight-pair .editorial-image {
+  aspect-ratio: 301/355;
+}
+.fashion-spotlight-grid > .editorial-card {
+  border-left: 1px solid var(--rule);
+  padding-left: 20px;
+  margin-left: -20px;
+}
+.fashion-spotlight-grid > .editorial-card .editorial-image {
+  aspect-ratio: 616/662;
+}
+.fashion-spotlight-grid .editorial-read {
+  display: none;
+}
+.fashion-spotlight-grid > .editorial-card h3 { -webkit-line-clamp: 2; margin-top: 10px; }
+.fashion-spotlight-grid > .editorial-card .editorial-byline { margin-top: 10px; }
+.fashion-intro-lead .editorial-byline { margin-top: 10px; }
+.category-more .editorial-three .editorial-image, .about-latest .editorial-three .editorial-image { aspect-ratio: auto; height: 267.688px; }
+.category-more-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.category-more-rows > .editorial-three {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 40px;
+}
+.category-more-rows .editorial-card {
+  min-height: 500px;
+}
+.category-more h3,
+.about-latest h3 {
+  text-decoration: underline;
+}
+.category-load-more {
+  text-align: center;
+  margin-top: 40px;
+}
+.category-load-more > button {
+  background: var(--accent);
+  color: var(--on-accent);
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  padding: 15px 24px;
+  font: 500 12px/1 var(--font-sans);
+}
+.category-load-more > button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.people-latest-grid {
+  display: grid;
+  grid-template-columns: 438fr 506fr 274fr;
+  gap: 41px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.people-latest-grid > * {
+  position: relative;
+  min-width: 0;
+}
+.people-latest-grid > * + *::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: -21px;
+  top: 0;
+  bottom: 0;
+  background: var(--rule);
+}
+.people-latest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.people-latest-list .editorial-card {
+  grid-template-columns: 153fr 265fr;
+  gap: 20px;
+  min-height: 174px;
+}
+.people-latest-list .editorial-image {
+  min-height: 174px;
+}
+.people-latest-list h3 {
+  font-size: 20px;
+  line-height: 22px;
+}
+.people-latest-list .editorial-read,
+.people-latest-list .editorial-byline > span,
+.people-latest-lead .editorial-read,
+.people-latest-lead .editorial-byline {
+  display: none;
+}
+.people-latest-list .editorial-byline {
+  margin-top: auto;
+}
+.people-latest-lead .editorial-image {
+  aspect-ratio: 506/454;
+}
+.people-latest-lead h3 {
+  margin-top: 16px;
+  -webkit-line-clamp: 2;
+}
+.people-latest-showcase .editorial-showcase-space {
+  min-height: 611px;
+}
+.people-video-editorial .editorial-three {
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.people-video-editorial .editorial-image {
+  aspect-ratio: 400/435;
+}
+.people-video-editorial .editorial-read {
+  display: none;
+}
+.copy-above-photo .editorial-copy {
+  order: -1;
+  padding: 0 0 20px;
+  flex: 0;
+}
+.people-video-editorial h3 {
+  -webkit-line-clamp: 2;
+}
+.people-culture-grid {
+  display: grid;
+  grid-template-columns: 301fr 616fr 301fr;
+  gap: 41px;
+}
+.people-culture-grid > * {
+  min-width: 0;
+}
+.people-culture-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.people-culture-side .editorial-image {
+  aspect-ratio: 301/191.531;
+}
+.people-culture-side .editorial-card + .editorial-card {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.people-culture-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  border-inline: 1px solid var(--rule);
+  padding-inline: 20px;
+  margin-inline: -20px;
+}
+.people-culture-lead .editorial-image {
+  aspect-ratio: 616/306;
+}
+.people-culture-lead .editorial-showcase-space {
+  height: 168px;
+}
+.people-culture-lead .editorial-read {
+  padding-top: 30px;
+}
+.people-mid-showcase .editorial-showcase-space {
+  height: 250px;
+}
+.people-page .category-more .editorial-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.about-hero-wrapper {
+  max-width: none;
+  padding: 0 !important;
+}
+.about-hero-image {
+  aspect-ratio: 1920/826;
+}
+.about-body {
+  padding-block: 72px 100px;
+}
+.about-body-wrapper {
+  max-width: 1224px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.about-body h1,
+.about-section-title {
+  font: 400 36px/43.92px var(--font-display);
+  text-transform: uppercase;
+}
+.about-introduction {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.about-body p,
+.about-body li {
+  font: 400 16px/24px var(--font-serif);
+}
+.about-body strong {
+  font-weight: 700;
+}
+.about-section-title {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.about-copy h3 {
+  font: 400 24px/1.3 var(--font-serif);
+}
+.about-body hr {
+  border: 0;
+  height: 1px;
+  background: var(--rule);
+}
+.about-image-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.about-image-pair > div {
+  aspect-ratio: 572/332;
+}
+.about-inline-showcase .editorial-showcase-space {
+  height: 250px;
+}
+.about-inline-showcase .editorial-showcase-space > button {
+  width: 20px;
+  height: 20px;
+}
+.about-explore {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.about-explore a:hover,
+.about-world-item h3 a:hover {
+  text-decoration: underline;
+}
+.about-world-photo {
+  position: relative;
+  margin: 0;
+}
+.about-world-photo > div {
+  aspect-ratio: 1160/450;
+}
+.about-watermark {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  width: 67.572px;
+  height: 22px;
+  background: white;
+  mask: url("/images/branding/worldlane-logo.svg") center/contain no-repeat;
+}
+.about-world-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.about-world-item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.about-world-item h3 {
+  font: 400 24px/43.92px var(--font-display);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 20px;
+}
+.about-world-item > p {
+  color: var(--muted);
+}
+.about-image-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.about-image-trio > div {
+  aspect-ratio: 376/332;
+}
+.about-perspective-grid {
+  display: grid;
+  grid-template-columns: 757fr 355fr;
+  gap: 48px;
+  align-items: center;
+}
+.about-perspective-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+.about-tall-showcase .editorial-showcase-space {
+  height: 924px;
+}
+.about-tall-showcase .editorial-showcase-space > button {
+  width: 20px;
+  height: 20px;
+}
+.about-body ul {
+  list-style: disc;
+  padding-left: 24px;
+}
+.about-body ol {
+  list-style: decimal;
+  padding-left: 24px;
+}
+.about-closing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.about-closing-grid .about-section-title {
+  font-size: 24px;
+}
+.about-closing-grid h3 {
+  font-size: 18px;
+}
+.about-video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 274fr;
+  grid-template-columns: 465fr 465fr 274fr;
+  gap: 48px;
+}
+.about-video-grid > article {
+  position: relative;
+  min-width: 0;
+}
+.about-video-grid > article::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  right: -24px;
+  background: var(--rule);
+}
+.about-video-poster {
+  display: block;
+  position: relative;
+  height: 526px;
+  width: 100%;
+  overflow: hidden;
+}
+.about-video-poster > div {
+  position: absolute;
+  width: 505px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.about-video-poster .video-play {
+  background: var(--paper);
+}
+.about-video-grid h3 {
+  font: 400 24px/32.4px var(--font-display);
+  margin-top: 20px;
+}
+.about-video-grid h3 button {
+  text-align: left;
+}
+.about-video-grid .editorial-showcase-space {
+  height: 611px;
+}
+@media (max-width: 1100px) {
+  .fashion-intro-grid {
+    gap: 24px;
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .fashion-intro-grid > * + *::before {
+    left: -12px;
+  }
+  .fashion-cover-copy {
+    width: 55%;
+  }
+  .fashion-cover-copy h2 {
+    font-size: 32px;
+  }
+  .fashion-cover-copy p {
+    margin-bottom: 16px;
+  }
+  .fashion-cover-copy p span {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .category-hero--people .category-topic-track {
+    justify-content: flex-start;
+  }
+  .people-latest-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 32px;
+  }
+  .people-latest-showcase {
+    grid-column: 1/-1;
+  }
+  .people-latest-showcase .editorial-showcase-space {
+    min-height: 250px;
+  }
+  .people-latest-grid > * + *::before {
+    display: none;
+  }
+  .people-culture-grid {
+    gap: 24px;
+  }
+  .people-culture-lead {
+    padding-inline: 12px;
+    margin-inline: -12px;
+  }
+  .about-perspective-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+  }
+  .about-video-grid {
+    gap: 30px;
+  }
+  .about-video-grid > article::after {
+    right: -15px;
+  }
+  .about-video-poster {
+    height: 420px;
+  }
+  .about-video-grid .editorial-showcase-space {
+    height: 510px;
+  }
+}
+@media (max-width: 767px) {
+  .category-more .editorial-three .editorial-image, .about-latest .editorial-three .editorial-image { height: auto; aspect-ratio: 400/268; }
+  .category-top-showcase {
+    padding-top: 16px;
+  }
+  .category-hero {
+    padding-block: 32px;
+  }
+  .category-hero h1 {
+    font-size: 36px;
+  }
+  .category-subnav {
+    margin: 16px 0 28px;
+  }
+  .category-topic-track {
+    gap: 24px;
+  }
+  .category-topic-track :is(a, button[aria-pressed]) {
+    font-size: 12px;
+  }
+  .fashion-cover {
+    aspect-ratio: 4/5;
+  }
+  .fashion-cover-image img {
+    height: 100% !important;
+    width: 100% !important;
+    top: 0 !important;
+    left: 0 !important;
+    object-fit: cover !important;
+    object-position: center 62%;
+  }
+  .fashion-cover-copy {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    bottom: 42px;
+  }
+  .fashion-cover-copy h2 {
+    font-size: 30px;
+  }
+  .fashion-cover-copy p {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .fashion-cover-copy p span {
+    font-size: 12px;
+    padding-left: 10px;
+  }
+  .category-watermark {
+    width: 90px;
+    height: 30px;
+    top: 20px;
+    right: 20px;
+  }
+  .people-cover-layers > span {
+    font-size: 12.5vw;
+    top: 12%;
+  }
+  .category-hero--people .feature-image {
+    aspect-ratio: 1300/616;
+  }
+  .category-hero--people .feature-copy {
+    margin-top: 24px;
+  }
+  .category-hero .category-divider {
+    margin-top: 28px;
+  }
+  .fashion-intro-section,
+  .fashion-spotlight-section {
+    padding-bottom: 40px;
+  }
+  .fashion-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+  .fashion-intro-lead {
+    grid-column: 1/-1;
+    gap: 28px;
+  }
+  .fashion-intro-grid > * + *::before {
+    display: none;
+  }
+  .fashion-intro-stack h3 {
+    font-size: 22px;
+  }
+  .fashion-intro-stack .editorial-byline {
+    font-size: 13px;
+  }
+  .fashion-intro-stack .editorial-read {
+    padding-top: 20px;
+  }
+  .fashion-spotlight-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .fashion-spotlight-grid > .editorial-card {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fashion-spotlight-pair {
+    gap: 20px;
+  }
+  .fashion-spotlight-pair h3 {
+    font-size: 22px;
+  }
+  .category-more-rows {
+    gap: 28px;
+  }
+  .category-more-rows .editorial-card {
+    min-height: 0;
+  }
+  .category-more-rows > .editorial-three {
+    padding-bottom: 28px;
+  }
+  .people-page .category-more .editorial-three {
+    grid-template-columns: 1fr;
+  }
+  .people-latest-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .people-latest-list {
+    gap: 24px;
+  }
+  .people-latest-list .editorial-card {
+    grid-template-columns: 110px minmax(0, 1fr);
+    min-height: 150px;
+  }
+  .people-latest-list .editorial-image {
+    min-height: 150px;
+  }
+  .people-latest-lead {
+    grid-row: 1;
+  }
+  .people-video-editorial .editorial-three {
+    grid-template-columns: 1fr;
+  }
+  .people-video-editorial .copy-above-photo .editorial-copy {
+    order: 0;
+    padding: 20px 0 0;
+  }
+  .people-culture-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .people-culture-lead {
+    grid-row: 1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 28px;
+  }
+  .people-culture-side {
+    gap: 28px;
+  }
+  .about-hero-image {
+    aspect-ratio: 1920/826;
+  }
+  .about-body {
+    padding-block: 36px 48px;
+  }
+  .about-body-wrapper {
+    gap: 32px;
+  }
+  .about-body h1,
+  .about-section-title {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .about-copy h3 {
+    font-size: 21px;
+  }
+  .about-body p,
+  .about-body li {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .about-image-pair {
+    gap: 10px;
+  }
+  .about-image-trio {
+    gap: 10px;
+  }
+  .about-world-grid,
+  .about-closing-grid,
+  .about-perspective-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-tall-showcase .editorial-showcase-space {
+    height: 250px;
+  }
+  .about-perspective-copy {
+    gap: 32px;
+  }
+  .about-video-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+  .about-video-poster {
+    height: 280px;
+  }
+  .about-video-poster > div {
+    width: 270px;
+  }
+  .about-video-grid h3 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .about-video-grid > article::after {
+    display: none;
+  }
+  .about-video-grid > .editorial-showcase-box {
+    grid-column: 1/-1;
+  }
+  .about-video-grid .editorial-showcase-space {
+    height: 250px;
+  }
+  .about-watermark {
+    width: 40px;
+    height: 13px;
+    right: 10px;
+    top: 10px;
+  }
+}

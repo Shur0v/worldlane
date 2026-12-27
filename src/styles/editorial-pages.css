@@ -1,0 +1,158 @@
+.editorial-hero { padding-bottom: 0; }
+.editorial-hero--beauty .category-topic-track { justify-content: safe center; }
+.editorial-cover { position: relative; }
+.editorial-cover-photo { display: block; width: 100%; }
+.editorial-cover-photo > div { height: 100%; }
+.editorial-cover-meta { display: flex; align-items: center; gap: 16px; font: 400 16px/24px var(--font-display); text-transform: uppercase; }
+.editorial-cover-meta span + span { border-left: 1px solid var(--ink); padding-left: 16px; font: 400 18px/1 var(--font-sans); letter-spacing: 1.96px; }
+.editorial-cover-copy h2 { font: 400 40px/1.3 var(--font-display); margin-top: 16px; }
+.editorial-cover-copy h2 button { text-align: inherit; }
+.editorial-cover-read { text-decoration: underline; font: 500 16px/24px var(--font-sans); margin-top: auto; text-align: left; }
+.editorial-hero--beauty .editorial-cover { display: grid; grid-template-columns: 582fr 674fr; gap: 44px; }
+.editorial-hero--beauty .editorial-cover-photo { grid-column: 2; height: 723px; }
+.editorial-hero--beauty .editorial-cover-copy { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; }
+.editorial-hero--beauty .editorial-cover-copy h2 { font-size: 73px; letter-spacing: -0.1px; }
+.editorial-hero--culture .editorial-cover { height: 811px; overflow: hidden; }
+.editorial-hero--culture .editorial-cover-photo { height: 100%; }
+.editorial-hero--culture .editorial-cover::after,
+.editorial-hero--lifestyle .editorial-cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, #061322cc); pointer-events: none; }
+.editorial-hero--culture .editorial-cover-copy { position: absolute; z-index: 1; bottom: 48px; left: 48px; width: 697px; min-height: 302px; background: var(--surface); padding: 32px; display: flex; flex-direction: column; }
+.editorial-hero--culture .editorial-cover-meta,
+.editorial-hero--lifestyle .editorial-cover-meta { font-size: 11.874px; line-height: 17.811px; gap: 11.874px; }
+.editorial-hero--culture .editorial-cover-meta span + span,
+.editorial-hero--lifestyle .editorial-cover-meta span + span { font-size: 13.358px; letter-spacing: 1.457px; padding-left: 11.874px; }
+.editorial-hero--culture .editorial-cover-read { font-size: 11.874px; line-height: 17.811px; }
+.editorial-hero--culture .hero-pagination { z-index: 2; }
+.editorial-hero--lifestyle .editorial-cover-photo { height: 563px; position: relative; }
+.editorial-hero--lifestyle .editorial-cover-copy { position: relative; margin-top: -7px; text-align: center; }
+.editorial-hero--lifestyle .editorial-cover-meta {
+  position: relative;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  isolation: isolate;
+  color: var(--ink);
+}
+/* Anchor the cutout to the byline so it follows the photo at every width. */
+.editorial-hero--lifestyle .editorial-cover-meta::before {
+  content: "";
+  position: absolute;
+  inset: auto -36px calc(100% - 8px);
+  z-index: -1;
+  height: 97px;
+  background: var(--paper);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.editorial-hero--lifestyle .editorial-cover-copy h2 { max-width: 720px; margin: 16px auto 0; text-decoration: underline; }
+.editorial-hero--lifestyle .hero-pagination { top: 531px; bottom: auto; left: auto; right: 24px; transform: none; }
+.beauty-latest-grid { display: grid; grid-template-columns: 688fr 563fr; gap: 49px; border-bottom: 1px solid var(--rule); padding-bottom: 40px; }
+.beauty-latest-grid > .editorial-card { margin-top: -23px; align-self: start; }
+.beauty-latest-grid > .editorial-card .editorial-copy { max-width: 616px; }
+.beauty-latest-grid > .editorial-card h3 button { -webkit-line-clamp: 2; }
+.beauty-latest-grid > .editorial-card .editorial-image { aspect-ratio: 688/481.16; }
+.beauty-latest-grid > .editorial-card h3 { font-size: 36px; line-height: 1.22; margin-top: 10px; }
+.beauty-latest-grid > .editorial-card .editorial-byline { margin-top: 10px; }
+.beauty-latest-list { border-left: 1px solid var(--rule); margin-left: -25px; padding-left: 24px; display: flex; flex-direction: column; gap: 44px; }
+.beauty-latest-list .editorial-card { grid-template-columns: minmax(0, 390fr) 153fr; gap: 20px; min-height: 174px; align-items: center; }
+.beauty-latest-list .editorial-image-button { grid-column: 2; grid-row: 1; }
+.beauty-latest-list .editorial-copy { grid-column: 1; grid-row: 1; }
+.beauty-latest-list .editorial-image { height: 174px; min-height: 0; }
+.beauty-latest-list h3 { max-width: 301px; font-size: 24px; line-height: 1.35; margin-top: 16px; }
+.editorial-latest .editorial-read { display: none; }
+.editorial-latest--culture .editorial-image,
+.editorial-latest--lifestyle .editorial-image { height: 435px; aspect-ratio: auto; }
+.editorial-latest--culture .editorial-three,
+.editorial-latest--lifestyle .editorial-three { padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+.editorial-latest--culture .editorial-three { grid-template-columns: 465fr 465fr 274fr; gap: 48px; }
+.editorial-latest--culture .editorial-card { min-height: 611px; }
+.culture-latest-showcase .editorial-showcase-space { height: 611px; }
+.editorial-latest--lifestyle .editorial-card { min-height: 611px; }
+.editorial-latest--lifestyle .copy-above-photo .editorial-copy { flex: none; }
+.editorial-magazine .feature-image,
+.lifestyle-feature .feature-image { aspect-ratio: 1300/616; }
+.editorial-magazine .feature-copy { margin-top: 48px; }
+.editorial-magazine .feature-story h3,
+.lifestyle-feature .feature-story h3 { line-height: 1.4; }
+.editorial-magazine .editorial-three { margin-top: 48px; }
+.editorial-magazine .editorial-card,
+.culture-travel .editorial-three .editorial-card { min-height: 500px; }
+.editorial-labeled-showcase { padding-top: 24px; }
+.editorial-category-page .compact-showcase { padding: 0; }
+.editorial-category-page .compact-showcase .editorial-showcase-box { max-width: none; }
+.culture-travel-lead { grid-template-columns: 400fr 860fr; gap: 40px; min-height: 348px; padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+.culture-travel-lead .editorial-image-button { grid-column: 2; grid-row: 1; }
+.culture-travel-lead .editorial-copy { grid-column: 1; grid-row: 1; }
+.culture-travel-lead .editorial-image { height: 348px; min-height: 0; }
+.culture-travel .editorial-three { margin-top: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+.lifestyle-feature .feature-copy { margin-top: 48px; }
+.lifestyle-feature .category-divider { margin-top: 72px; }
+.lifestyle-culture .people-culture-lead .editorial-image { aspect-ratio: 616/346; }
+.lifestyle-culture .people-culture-lead h3 { -webkit-line-clamp: 2; }
+.lifestyle-culture .people-culture-side h3 { -webkit-line-clamp: 2; }
+.editorial-category-page .classics-section .editorial-three .editorial-card { min-height: 500px; }
+.editorial-category-page .classics-section .editorial-three .editorial-byline i,
+.editorial-category-page .classics-section .editorial-three .editorial-byline > span[aria-hidden] { display: none; }
+@media (min-width: 1101px) {
+  .beauty-latest-grid { grid-template-rows: 611px; }
+}
+@media (max-width: 1100px) {
+  .editorial-latest--culture .editorial-image,
+  .editorial-latest--lifestyle .editorial-image { height: auto; aspect-ratio: 400/435; }
+  .editorial-hero--beauty .editorial-cover-photo { height: auto; aspect-ratio: 674/723; }
+  .editorial-hero--beauty .editorial-cover-copy h2 { font-size: clamp(38px, 4.6vw, 64px); }
+  .editorial-hero--beauty .editorial-cover { gap: 28px; }
+  .editorial-hero--culture .editorial-cover { height: auto; aspect-ratio: 1300/811; }
+  .editorial-hero--culture .editorial-cover-copy { bottom: 32px; left: 32px; width: 65%; min-height: 220px; padding: 24px; }
+  .editorial-hero--culture .editorial-cover-copy h2 { font-size: 30px; }
+  .editorial-hero--lifestyle .editorial-cover-photo { height: auto; aspect-ratio: 1300/563; }
+  .editorial-hero--lifestyle .hero-pagination { top: auto; bottom: 155px; }
+  .beauty-latest-grid { gap: 32px; grid-template-columns: 1fr 1fr; }
+  .beauty-latest-list { margin-left: 0; padding-left: 16px; gap: 24px; }
+  .beauty-latest-list .editorial-card { grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; }
+  .beauty-latest-list h3 { font-size: 20px; }
+  .editorial-latest--culture .editorial-three { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .culture-latest-showcase { grid-column: 1/-1; }
+  .culture-latest-showcase .editorial-showcase-space { height: 250px; }
+}
+@media (max-width: 767px) {
+  .editorial-hero--beauty .category-topic-track { justify-content: flex-start; }
+  .editorial-cover-meta { flex-wrap: wrap; gap: 12px; }
+  .editorial-cover-meta span + span { font-size: 13px; letter-spacing: 1px; padding-left: 12px; }
+  .editorial-hero--beauty .editorial-cover { grid-template-columns: 1fr; gap: 24px; }
+  .editorial-hero--beauty .editorial-cover-photo { grid-column: 1; grid-row: 1; }
+  .editorial-hero--beauty .editorial-cover-copy { grid-row: 2; }
+  .editorial-hero--beauty .editorial-cover-copy h2 { font-size: 40px; }
+  .editorial-cover-read { margin-top: 24px; }
+  .editorial-hero--culture .editorial-cover { aspect-ratio: auto; height: 560px; }
+  .editorial-hero--culture .editorial-cover-photo img { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: cover !important; }
+  .editorial-hero--culture .editorial-cover-copy { left: 20px; right: 20px; bottom: 40px; width: auto; min-height: 220px; padding: 20px; }
+  .editorial-hero--culture .editorial-cover-copy h2 { font-size: 28px; }
+  .editorial-hero--lifestyle .editorial-cover-copy h2 { font-size: 28px; }
+  .editorial-hero--lifestyle .editorial-cover-copy { margin-top: 16px; }
+  .editorial-hero--lifestyle .editorial-cover-meta::before { display: none; }
+  .editorial-hero--lifestyle .hero-pagination { top: 23vw; bottom: auto; right: 12px; }
+  .beauty-latest-grid { grid-template-columns: 1fr; gap: 32px; padding-bottom: 28px; }
+  .beauty-latest-grid > .editorial-card { margin-top: 0; }
+  .beauty-latest-grid > .editorial-card h3 { font-size: 28px; }
+  .beauty-latest-list { border: 0; padding-left: 0; }
+  .beauty-latest-list .editorial-card { grid-template-columns: minmax(0, 1fr) 100px; }
+  .beauty-latest-list .editorial-image { height: 150px; }
+  .beauty-latest-list h3 { font-size: 20px; }
+  .editorial-latest--culture .editorial-three,
+  .editorial-latest--lifestyle .editorial-three { grid-template-columns: 1fr; }
+  .editorial-latest--culture .editorial-card,
+  .editorial-latest--lifestyle .editorial-card,
+  .editorial-magazine .editorial-card,
+  .editorial-category-page .classics-section .editorial-three .editorial-card,
+  .culture-travel .editorial-three .editorial-card { min-height: 0; }
+  .editorial-latest--lifestyle .copy-above-photo .editorial-copy { order: 0; padding: 20px 0 0; }
+  .editorial-magazine .feature-copy,
+  .lifestyle-feature .feature-copy { margin-top: 24px; }
+  .editorial-magazine .editorial-three { margin-top: 28px; }
+  .culture-travel-lead { display: flex; min-height: 0; padding-bottom: 28px; gap: 20px; }
+  .culture-travel-lead .editorial-image { height: auto; aspect-ratio: 860/348; }
+  .culture-travel .editorial-three { margin-top: 28px; }
+  .lifestyle-feature .category-divider { margin-top: 32px; }
+}

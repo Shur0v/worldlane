@@ -1,0 +1,132 @@
+{
+  "Australia": {
+    "study": {
+      "name": "Study Australia",
+      "url": "https://www.studyaustralia.gov.au/",
+      "text": "Compare a course by campus, duration and start date. Ask which teaching location appears on the written offer before planning accommodation."
+    },
+    "work": {
+      "name": "Workforce Australia",
+      "url": "https://www.workforceaustralia.gov.au/",
+      "text": "Start with a job title and state. Check the work location against the employer’s listing and ask whether the role is open to applicants outside Australia."
+    },
+    "authority": "https://immi.homeaffairs.gov.au/"
+  },
+  "Canada": {
+    "study": {
+      "name": "EduCanada",
+      "url": "https://www.educanada.ca/",
+      "text": "Shortlist a program and record its province, teaching language and campus. Compare the international admission calendar with the award calendar."
+    },
+    "work": {
+      "name": "Job Bank",
+      "url": "https://www.jobbank.gc.ca/findajob/foreign-candidates",
+      "text": "Start with the foreign candidates section of Job Bank. Read the eligibility wording on each vacancy before preparing a tailored application."
+    },
+    "authority": "https://www.canada.ca/en/immigration-refugees-citizenship.html"
+  },
+  "Germany": {
+    "study": {
+      "name": "DAAD",
+      "url": "https://www.daad.de/en/studying-in-germany/advisory-service/international-programmes/",
+      "text": "Compare the language of instruction with the language evidence requested for admission. Check the university’s own application channel for your chosen semester."
+    },
+    "work": {
+      "name": "Make it in Germany",
+      "url": "https://www.make-it-in-germany.com/en/",
+      "text": "Search using the German and English names for your occupation. Check whether the role calls for formal recognition and which authority covers the work location."
+    },
+    "authority": "https://www.make-it-in-germany.com/en/"
+  },
+  "Italy": {
+    "study": {
+      "name": "Universitaly",
+      "url": "https://www.universitaly.it/",
+      "text": "Find the course and teaching language on Universitaly. Ask the institution which admission and pre-enrolment steps apply to your situation."
+    },
+    "work": {
+      "name": "EURES",
+      "url": "https://eures.europa.eu/",
+      "text": "Filter EURES by Italy and check the province, contract period and language of the vacancy. Confirm eligibility with the employer independently."
+    },
+    "authority": "https://vistoperitalia.esteri.it/"
+  },
+  "Japan": {
+    "study": {
+      "name": "Study in Japan",
+      "url": "https://www.studyinjapan.go.jp/en/",
+      "text": "Compare entry months and teaching languages across schools. Ask whether the program accepts documents online or needs originals by post."
+    },
+    "work": {
+      "name": "JETRO",
+      "url": "https://www.jetro.go.jp/en/hrportal/",
+      "text": "Use JETRO to research companies. Check the employer’s careers page for a current position and confirm the working language for that team."
+    },
+    "authority": "https://www.mofa.go.jp/j_info/visit/visa/"
+  },
+  "New Zealand": {
+    "study": {
+      "name": "Study with New Zealand",
+      "url": "https://www.studywithnewzealand.govt.nz/en",
+      "text": "Compare providers by qualification and study location. Check the international student page for start dates, breaks and attendance arrangements."
+    },
+    "work": {
+      "name": "Immigration New Zealand",
+      "url": "https://www.immigration.govt.nz/work/",
+      "text": "Read the work options published by Immigration New Zealand. Match the employer name and workplace in your offer to the route you are researching."
+    },
+    "authority": "https://www.immigration.govt.nz/"
+  },
+  "South Korea": {
+    "study": {
+      "name": "Study in Korea",
+      "url": "https://www.studyinkorea.go.kr/",
+      "text": "Look for the admissions notice for your intended semester. Confirm whether language evidence is required at application or before classes begin."
+    },
+    "work": {
+      "name": "Employment Permit System",
+      "url": "https://www.eps.go.kr/",
+      "text": "Check whether the Employment Permit System covers your nationality and job category. Verify the official sending organisation before responding to an intermediary."
+    },
+    "authority": "https://www.immigration.go.kr/immigration_eng/index"
+  },
+  "UAE": {
+    "study": {
+      "name": "UAE education portal",
+      "url": "https://u.ae/en/information-and-services/education",
+      "text": "Identify the emirate, institution and exact qualification. Confirm the awarding institution and where the classes will take place before paying a deposit."
+    },
+    "work": {
+      "name": "MOHRE",
+      "url": "https://www.mohre.gov.ae/",
+      "text": "Ask for the employer’s registered name and the emirate of employment. Check which authority handles the employment contract before relying on an offer."
+    },
+    "authority": "https://u.ae/en/information-and-services/visa-and-emirates-id"
+  },
+  "United Kingdom": {
+    "study": {
+      "name": "Study UK",
+      "url": "https://study-uk.britishcouncil.org/",
+      "text": "Compare course length, location and entry requirements. Ask for the fee schedule for your year of entry and check funding deadlines separately."
+    },
+    "work": {
+      "name": "Find a job",
+      "url": "https://www.gov.uk/find-a-job",
+      "text": "Search by occupation and location. Check the employer’s own vacancy page for sponsorship wording and the closing time for applications."
+    },
+    "authority": "https://www.gov.uk/browse/visas-immigration"
+  },
+  "United States": {
+    "study": {
+      "name": "EducationUSA",
+      "url": "https://educationusa.state.gov/",
+      "text": "Start with EducationUSA to plan a shortlist. Check each institution’s requirements for international transcripts, admission rounds and financial aid."
+    },
+    "work": {
+      "name": "CareerOneStop",
+      "url": "https://www.careeronestop.org/",
+      "text": "Compare job duties by state and look for relevant professional licensing information. Confirm the employer’s recruitment process on its own website."
+    },
+    "authority": "https://travel.state.gov/content/travel/en/us-visas.html"
+  }
+}

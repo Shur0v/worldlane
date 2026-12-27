@@ -1,0 +1,20 @@
+import type { HomeArticle } from './home';
+import type { WorkspaceMenu, WorkspacePage, WorkspaceRecord, WorkspacePlacement } from './adminWorkspace';
+import type { ImageRules } from './imagePositions';
+export type SiteData = {
+  edition?: { audience: import('@/src/hooks/useAudience').AudienceNavigation; country?: import('@/src/utils/countryNavigation').Country; pool: import('@/src/editorial/catalog').Story[] };
+  articles: HomeArticle[];
+  suppressed: string[];
+  menus: WorkspaceMenu[];
+  pages: WorkspacePage[];
+  settings: Record<string, string>;
+  imageRules?: ImageRules;
+  placements: WorkspacePlacement[];
+  campaigns: WorkspaceRecord[];
+  jobs: WorkspaceRecord[];
+  categories: { title: string; slug: string; topics: string[] }[];
+  issues: WorkspaceRecord[];
+  issuesChanged: boolean;
+  managedIds: string[];
+  contentModes: string[];
+};

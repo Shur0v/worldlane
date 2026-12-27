@@ -1,0 +1,15 @@
+html[data-website-view] [data-website-slot] { cursor: pointer; outline-offset: 3px; }
+html[data-website-view] [data-website-slot]:hover,
+html[data-website-view] [data-website-slot]:focus-visible,
+html[data-website-view] [data-website-slot]:focus-within { outline: 2px solid #bf1e2e; }
+.website-upload-here { position: fixed; z-index: 10000; max-width: min(310px, calc(100vw - 16px)); padding: 9px 13px; border: 1px solid #bf1e2e; background: #bf1e2e; color: white; font: 13px/1.4 Arial,sans-serif; text-align: left; box-shadow: 0 3px 14px #0003; }
+.website-upload-here small { display: block; font-size: 10px; margin-top: 3px; }
+.website-frame-notice { position: fixed; inset: auto 12px 12px; z-index: 10001; padding: 12px; background: #fefdf3; color: #181818; border: 1px solid #bf1e2e; font: 13px/1.5 Arial,sans-serif; }
+.website-empty-positions { position: fixed; bottom: 10px; right: 10px; z-index: 9999; max-width: calc(100vw - 20px); background: #fefdf3; color: #181818; border: 1px solid #cabbac; font: 12px/1.5 Arial,sans-serif; box-shadow: 0 3px 14px #0002; }
+.website-empty-positions summary { padding: 8px 12px; cursor: pointer; }
+.website-empty-positions>div { display: grid; max-height: 45vh; overflow: auto; }
+.website-empty-positions button { padding: 8px 12px; text-align: left; border-top: 1px solid #ddd6c9; }
+.website-empty-positions button small { display: block; color: #6b5b4e; }
+html[data-website-view] .website-draft-inserted { animation: website-insert 450ms ease-out both; outline: 2px solid #bf1e2e; }
+@keyframes website-insert { from { opacity: .25; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { html[data-website-view] .website-draft-inserted { animation: none; } }

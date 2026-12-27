@@ -1,0 +1,60 @@
+.weddings-hero { padding-bottom: 0; }
+.weddings-cover { position: relative; height: 616px; overflow: hidden; }
+.weddings-cover-photo { display: block; width: 100%; height: 100%; }
+.weddings-cover-photo > div { height: 100%; }
+.weddings-cover-photo img { object-fit: cover; object-position: center; }
+.weddings-cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, #0006); pointer-events: none; }
+.weddings-cover-copy { position: absolute; left: 48px; top: 253px; width: 541px; padding: 32px; border: 1px solid white; color: white; background: #0000001a; backdrop-filter: blur(1px); }
+.weddings-cover-copy p { font: 400 16px/16.36px var(--font-sans); letter-spacing: 1.06px; text-transform: uppercase; }
+.weddings-cover-copy h2 { margin-top: 20px; font: 400 40px/1.2 var(--font-display); letter-spacing: -0.1px; }
+.weddings-cover-copy h2 button { text-align: left; }
+.weddings-cover-copy .editorial-cover-read { display: block; margin-top: 44px; color: white; }
+.weddings-cover .hero-pagination { bottom: 8px; }
+.weddings-latest { padding-block: 72px; }
+.weddings-latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.weddings-latest-grid .editorial-card { min-height: 636px; }
+.weddings-latest-grid .editorial-image-button { max-width: 406px; align-self: center; }
+.weddings-latest-grid .editorial-image { height: 393px; aspect-ratio: auto; }
+.weddings-latest-grid .editorial-copy { width: 100%; max-width: 400px; align-self: center; }
+.weddings-latest-grid h3 { text-decoration: underline; }
+.weddings-latest-grid .editorial-read { padding-top: 40px; margin-top: auto; margin-bottom: 12px; }
+.weddings-planning-wrapper { max-width: 1384px; }
+.weddings-planning-grid { border-block: 1px solid var(--rule); padding-block: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 41px; }
+.weddings-planning-grid .feature-story { min-width: 0; position: relative; }
+.weddings-planning-grid .feature-story + .feature-story::before { content: ""; position: absolute; top: 0; bottom: 0; left: -21px; width: 1px; background: var(--rule); }
+.weddings-planning-grid .feature-image { height: 616px; aspect-ratio: auto; }
+.weddings-planning-grid .feature-copy { margin-top: 48px; }
+.weddings-planning-grid .feature-story h3 { margin-top: 20px; line-height: 1.4; min-width: 0; overflow: hidden; }
+.weddings-planning-grid .feature-story h3 button { display: block; width: 100%; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: underline; }
+.weddings-page .editorial-magazine .feature-story h3 { text-decoration: underline; }
+@media (max-width: 1100px) {
+  .weddings-cover { height: auto; aspect-ratio: 1300/616; }
+  .weddings-cover-photo { position: absolute; inset: 0; }
+  .weddings-cover-copy { top: auto; bottom: 32px; left: 24px; padding: 20px; width: 52%; }
+  .weddings-cover-copy h2 { font-size: 28px; margin-top: 12px; }
+  .weddings-cover-copy .editorial-cover-read { margin-top: 24px; }
+  .weddings-planning-grid .feature-image { height: auto; aspect-ratio: 649.5/616; }
+  .weddings-planning-grid .feature-byline { flex-wrap: wrap; gap: 12px; }
+  .weddings-latest-grid .editorial-image { height: auto; aspect-ratio: 406/393; }
+  .weddings-latest-grid .editorial-card { min-height: 0; }
+  .weddings-latest-grid .editorial-read { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  .weddings-cover { aspect-ratio: auto; height: 540px; }
+  .weddings-cover-photo img { object-fit: cover; object-position: center; }
+  .weddings-cover-copy { left: 20px; right: 20px; bottom: 40px; width: auto; padding: 20px; }
+  .weddings-cover-copy p { font-size: 13px; }
+  .weddings-cover-copy h2 { font-size: 28px; }
+  .weddings-cover-copy .editorial-cover-read { margin-top: 20px; font-size: 14px; }
+  .weddings-latest { padding-block: 40px; }
+  .weddings-latest-grid { grid-template-columns: 1fr; gap: 32px; }
+  .weddings-latest-grid .editorial-card + .editorial-card { padding-top: 28px; border-top: 1px solid var(--rule); }
+  .weddings-latest-grid .editorial-image-button,
+  .weddings-latest-grid .editorial-copy { max-width: none; }
+  .weddings-latest-grid .editorial-read { padding-top: 24px; margin-bottom: 0; }
+  .weddings-planning-grid { grid-template-columns: 1fr; padding-block: 40px; gap: 32px; }
+  .weddings-planning-grid .feature-story + .feature-story::before { display: none; }
+  .weddings-planning-grid .feature-story + .feature-story { padding-top: 32px; border-top: 1px solid var(--rule); }
+  .weddings-planning-grid .feature-copy { margin-top: 24px; }
+  .weddings-planning-grid .feature-story h3 button { white-space: normal; }
+}

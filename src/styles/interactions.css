@@ -1,0 +1,115 @@
+/* Animate only public editorial interactions, leaving dashboard controls untouched. */
+.managed-page-sequence > :is(.category-page, .company-page) { display: flex; flex-direction: column; }
+:is(h2, h3, h4):has(.story-title),
+:is(button, a):has(> .story-title) {
+  text-decoration: none !important;
+}
+.story-title,
+.menu-link-title {
+  position: relative;
+}
+.story-title:not([data-sequential-underline]),
+.menu-link-title:not([data-sequential-underline]) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(button, a):is(:hover, :focus-visible) > .story-title:not([data-sequential-underline]),
+.story-card:is(:hover, :focus-within) .story-title:not([data-sequential-underline]),
+.menu-drawer-link:is(:hover, :focus-visible) .menu-link-title:not([data-sequential-underline]) {
+  background-size: 100% 1px;
+}
+@property --underline-start {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --underline-end {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.title-underline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.title-underline > span {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  --line-start: clamp(0%, calc((var(--underline-start) - var(--underline-line-start)) * var(--underline-line-scale)), 100%);
+  --line-end: clamp(0%, calc((var(--underline-end) - var(--underline-line-start)) * var(--underline-line-scale)), 100%);
+  clip-path: inset(0 calc(100% - var(--line-end)) 0 var(--line-start));
+}
+.read-action {
+  text-decoration: none !important;
+}
+.read-action-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.read-action-content::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+}
+.read-action-label {
+  transition: text-shadow 280ms ease;
+}
+.read-action-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-4px);
+  transition: width 280ms ease, margin-left 280ms ease, opacity 280ms ease, transform 280ms ease;
+}
+.read-action-arrow svg { flex-shrink: 0; }
+.read-action:is(:hover, :focus-visible) .read-action-label {
+  /* A little extra stroke weight animates smoothly without changing text width. */
+  text-shadow: .3px 0 currentColor, -.3px 0 currentColor;
+}
+.read-action:is(:hover, :focus-visible) .read-action-arrow {
+  width: 14px;
+  margin-left: 6px;
+  opacity: 1;
+  transform: translateX(0);
+}
+.menu-drawer-link {
+  transition: color 280ms ease;
+}
+.menu-drawer-link svg {
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+.hero-pagination button {
+  transition: width 300ms ease, background-color 250ms ease;
+}
+:is(.video-controls, .category-subnav) > button,
+.editorial-load-more {
+  transition: opacity 250ms ease, color 250ms ease, background-color 250ms ease;
+}
+:is(.video-controls, .category-subnav) > button:hover { opacity: .65; }
+.category-subnav .category-topic-track a {
+  background: linear-gradient(currentColor, currentColor) right bottom / 0% 1px no-repeat;
+  transition: color 280ms ease, background-size 160ms cubic-bezier(.25, .15, .65, 1);
+}
+.category-subnav .category-topic-track a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--accent);
+  text-decoration: none;
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
