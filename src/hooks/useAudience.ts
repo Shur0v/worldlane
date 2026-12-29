@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { listings } from '@/src/editorial/catalog';
+import { canadaListings, usListings, japanListings, listings } from '@/src/editorial/catalog';
 import { currentListings, rankedOpenings } from '@/src/editorial/engine';
 import { countries, audiences, rankCountries, type Audience } from '@/src/utils/countryNavigation';
 import { demoOpenings } from '@/src/utils/countryNavigation.fixture';
@@ -22,6 +22,13 @@ function remember(mode: Audience) {
 
 export function useAudience(preview: boolean) {
   const pathname = usePathname();
+  const regional = /^\/fashion\/?$|^\/articles\/opening-ca-/.test(pathname)
+    ? canadaListings
+    : /^\/icona-people\/?$|^\/articles\/opening-us-/.test(pathname)
+      ? usListings
+      : /^\/beauty\/?$|^\/articles\/opening-jp-/.test(pathname)
+        ? japanListings
+        : null;
   const [mode, setMode] = useState<Audience>('all');
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -31,7 +38,7 @@ export function useAudience(preview: boolean) {
       clearTimeout(timer);
       const current = Date.now();
       setNow(current);
-      const future = listings
+      const future = (regional ? [...listings, ...regional] : listings)
         .flatMap((i) => [i.opens, i.closes, i.reviewed])
         .map((t) => Date.parse(t))
         .filter((t) => t > current);
@@ -44,8 +51,9 @@ export function useAudience(preview: boolean) {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [preview]);
+  }, [preview, regional]);
   const active = now === null ? [] : currentListings(listings, countries, now);
+  const local = !regional || now === null ? [] : currentListings(regional, countries, now);
   const [demo, setDemo] = useState(false);
 
   useEffect(() => {
@@ -89,10 +97,11 @@ export function useAudience(preview: boolean) {
   const query = preview ? '' : '?mode=' + mode + (demo ? '&navDemo=1' : '');
   return {
     mode,
+    now,
     select,
     query,
     demo,
-    active,
+    active: local.length ? [...active, ...local] : active,
     items: rankCountries(mode, demo ? demoOpenings : rankedOpenings(active)),
   };
 }

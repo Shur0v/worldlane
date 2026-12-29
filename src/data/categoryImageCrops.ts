@@ -8,12 +8,12 @@ export const categoryImageCrops: Record<
     top: "-4.83%",
     left: "-0.09%",
   },
-  "347ba.png": {
+  "347ba.webp": {
     height: "235.96%",
     top: "-14.65%",
     left: "-0.1%",
   },
-  "9085c.png": {
+  "9085c.webp": {
     height: "115.74%",
     top: "2.61%",
   },
@@ -27,12 +27,12 @@ export const categoryImageCrops: Record<
     top: "-8.71%",
     left: "0.03%",
   },
-  "d6210.png": {
+  "d6210.webp": {
     height: "263.8%",
     top: "-24.89%",
     left: "0.01%",
   },
-  "da34f.png": {
+  "da34f.webp": {
     height: "263.8%",
     top: "-24.89%",
     left: "0.01%",
@@ -71,28 +71,28 @@ export const categoryImageCrops: Record<
     height: "227.36%",
     top: "-35.69%",
   },
-  "22028.png": {
+  "22028.webp": {
     height: "350%",
     width: "113.95%",
     top: "-127.54%",
     left: "-6.2%",
   },
-  "abe3b.png": {
+  "abe3b.webp": {
     height: "232.45%",
     top: "-16.16%",
     left: "0.01%",
   },
-  "1f6a5.png": {
+  "1f6a5.webp": {
     height: "110.47%",
     top: "-0.05%",
     left: "-0.06%",
   },
-  "80ac6.png": {
+  "80ac6.webp": {
     height: "257.78%",
     top: "-7.18%",
     left: "-0.01%",
   },
-  "72cad.png": {
+  "72cad.webp": {
     height: "313.04%",
     width: "110.32%",
     top: "-108.5%",

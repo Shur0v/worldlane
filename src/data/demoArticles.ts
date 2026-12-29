@@ -1,3 +1,4 @@
+import { homeImageFile } from '@/src/data/homeImageFile';
 import type { HomeArticle } from './home';
 
 // Original fictional editorial samples. Existing project imagery is illustrative, not a depiction of named interview subjects.
@@ -253,7 +254,7 @@ export const demoArticles: HomeArticle[] = samples.map((sample, index) => ({
   kicker: 'Demo editorial', isDemo: true, authorId: 'icona-editorial', byline: 'WORLDLANE Studio · Fictional sample',
   publishedAt: '2026-10-03', displayDate: '3 October 2026',
   readTime: `${Math.max(2, Math.ceil(sample.paragraphs.join(' ').split(/\s+/).length / 200))} min read`,
-  heroImage: `/images/home/${sample.image}.png`, tags: ['Demo editorial', 'Fictional sample', sample.category],
-  galleryImages: [0, 1, 2].map(offset => ({ src: `/images/home/${photos[(index + offset) % photos.length]}.png`, alt: `Illustrative editorial photograph ${offset + 1} for ${sample.title}` })),
+  heroImage: '/images/home/' + homeImageFile(sample.image), tags: ['Demo editorial', 'Fictional sample', sample.category],
+  galleryImages: [0, 1, 2].map(offset => ({ src: '/images/home/' + homeImageFile(photos[(index + offset) % photos.length]), alt: `Illustrative editorial photograph ${offset + 1} for ${sample.title}` })),
   detail: { intro: sample.paragraphs.slice(0, 2), firstHeading: sample.headings[0], firstBody: sample.paragraphs[2], galleryBody: sample.paragraphs[3], secondHeading: sample.headings[1], secondBody: sample.paragraphs.slice(4).join('\n\n') },
 }));

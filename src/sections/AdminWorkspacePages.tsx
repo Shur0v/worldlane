@@ -1294,7 +1294,7 @@ function HomepagePage({
       </AdminPanel>
       <AdminPanel title={selected.title} description="Section preview" className="studio-sticky-panel">
         {article ? <>
-          <ImageCard src={article.image || '/images/home/d6210.png'} alt={article.title} aspectRatio="4/3" />
+          <ImageCard src={article.image || '/images/home/d6210.webp'} alt={article.title} aspectRatio="4/3" />
           <div className="studio-editorial-preview">
             <p className="studio-eyebrow">{article.fields.category}</p>
             <h3>{article.title}</h3>

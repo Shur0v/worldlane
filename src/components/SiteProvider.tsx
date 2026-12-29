@@ -22,7 +22,7 @@ function Publication({
   const audience = useAudience(false);
   const country = countries.find((c) => c.href === path);
   const all = selectStories(audience.mode, undefined, audience.active);
-  const pool = country ? selectStories(audience.mode, country, audience.active) : all;
+  const pool = country ? selectStories(audience.mode, country, audience.active, audience.now) : all;
   const site: SiteData = { ...initial, articles: all, edition: { audience, country, pool } };
   return <SiteContext.Provider value={site}>{children}</SiteContext.Provider>;
 }

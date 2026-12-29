@@ -1,3 +1,4 @@
+import { homeImageFile } from '@/src/data/homeImageFile';
 import type { HomeArticle } from "./home";
 import { fashion, classics, magazine, heroStories, culture } from "./home";
 import { categoryImageCrops } from "./categoryImageCrops";
@@ -23,8 +24,8 @@ function story(
     displayDate: "Jun 28, 2026",
     readTime: "5 min read",
     tags: [],
-    heroImage: `/images/home/${image}.png`,
-    imageCrop: categoryImageCrops[`${image}.png`],
+    heroImage: '/images/home/' + homeImageFile(image),
+    imageCrop: categoryImageCrops[homeImageFile(image)],
     ...extra,
   };
 }
@@ -38,8 +39,8 @@ function variation(
     ...base,
     id: `${prefix}-${image}`,
     slug: `${prefix}-${image}`,
-    heroImage: `/images/home/${image}.png`,
-    imageCrop: categoryImageCrops[`${image}.png`],
+    heroImage: '/images/home/' + homeImageFile(image),
+    imageCrop: categoryImageCrops[homeImageFile(image)],
     ...extra,
   });
 }
@@ -63,7 +64,7 @@ export const fashionFeatures = [
     excerpt: hosting,
   }),
   story("fashion-social-rhythm", "1779e", social, {
-    imageLayers: [{ src: "/images/home/134b5.png" }],
+    imageLayers: [{ src: "/images/home/134b5.webp" }],
   }),
   story("fashion-artisans", "612b3", craft),
   story("fashion-making-traditions", "64ff6", craft),
@@ -91,7 +92,7 @@ export const fashionMore = [
   variation(fashion[index % 3], `fashion-${index}`, image),
 );
 fashionMore[2].imageLayers = [
-  { src: "/images/home/9085c.png", crop: { height: "208.94%", top: "-6.06%" } },
+  { src: "/images/home/9085c.webp", crop: { height: "208.94%", top: "-6.06%" } },
 ];
 fashionMore[8].imageLayers = [
   { src: "/images/home/3ba01.png", crop: categoryImageCrops["3ba01.png"] },

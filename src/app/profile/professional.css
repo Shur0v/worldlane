@@ -1,0 +1,168 @@
+.wp-profile .wc-launch {
+  margin-top: -7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  align-items: center;
+}
+.wp-profile .wc-link,
+.wp-career button:not(.wp-edit, .sd-remove) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 44px;
+}
+.wp-profile .wc-link {
+  margin-top: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wp-profile .wc-photo {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.wp-portrait .wc-photo {
+  width: 100%;
+}
+.wp-id .wc-headline {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+.wp-career .wp-dialog {
+  width: min(680px, 93vw);
+}
+.wp-career .sd-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wp-career .sd-fields label {
+  margin: 0;
+}
+.wp-career .sd-fields input {
+  margin: 0;
+}
+.wp-career label:has(textarea) {
+  grid-column: 1/-1;
+}
+.wp-career .sd-fields .wc-current {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+.wp-career .wc-current input {
+  padding: 0;
+}
+.wp-career textarea {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 12px;
+  font: 16px/1.5 var(--font-sans);
+  resize: vertical;
+}
+.wp-career .wp-actions {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.wp-career .wp-actions .sd-remove {
+  margin: 0 auto 0 0;
+}
+.wp-career .wp-actions .wp-edit {
+  font-size: 14px;
+}
+.wp-career .wp-resume {
+  margin-top: 18px;
+}
+.wp-career .wp-resume .sd-title {
+  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.wp-career .wp-resume article .sd-title {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.wp-career .wp-resume article {
+  padding: 6px 0;
+}
+.wp-career .wp-resume h4 {
+  margin: 5px 0;
+}
+.wp-career .wp-resume p {
+  white-space: pre-line;
+  margin: 5px 0;
+}
+.wp-career .wp-resume p:empty {
+  display: none;
+}
+.wp-career .wp-resume .wc-skills {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.wp-career .wc-skills :is(button, span) {
+  background: var(--inset);
+  padding: 6px 12px;
+  border-radius: 18px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wp-career [role='status'] {
+  color: var(--accent);
+}
+.wp-career .wp-resume input[type='search'] {
+  max-width: 420px;
+}
+@media (max-width: 620px) {
+  .wp-career .sd-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wp-profile .wc-link {
+    margin-top: 6px;
+  }
+  .wp-career .wp-dialog {
+    padding: 18px;
+  }
+  .wp-career .wp-actions {
+    gap: 9px;
+  }
+}
+@media print {
+  body:has(.wc-print)
+    :is(.worldlane-site, .wp-profile, .sd, .sd-body, .wp-career)
+    > :not(:has(.wp-resume), .wp-resume),
+  body:has(.wc-print) .wp-resume button {
+    display: none !important;
+  }
+  body:has(.wc-print),
+  body:has(.wc-print) * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  body:has(.wc-print) :is(.worldlane-site, .wp-profile, .sd, .sd-body, .wp-resume) {
+    display: block;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-height: 0;
+  }
+  .wc-print article {
+    break-inside: avoid;
+  }
+  .wc-print h4,
+  .wc-print .sd-title {
+    break-after: avoid;
+  }
+}

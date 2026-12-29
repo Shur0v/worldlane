@@ -1,4 +1,5 @@
 "use client";
+import { homeImageFile } from '@/src/data/homeImageFile';
 import { useSite } from "@/src/components/SiteProvider";
 import Link from "next/link";
 import { MainLayout } from "@/src/layouts/MainLayout";
@@ -49,7 +50,7 @@ export function CareerPage() {
               </div>
               <div className="career-work-copy">
                 <ImageCard
-                  src="/images/home/09190.png"
+                  src="/images/home/09190.webp"
                   alt="Creative collaborators working together in a studio"
                   className="career-work-image"
                   aspectRatio="auto"
@@ -74,7 +75,7 @@ export function CareerPage() {
                 {["7ff62", "c5788", "5dfc2", "da245"].map((image, i) => (
                   <ImageCard
                     key={image}
-                    src={`/images/home/${image}.png`}
+                    src={'/images/home/' + homeImageFile(image)}
                     alt={
                       [
                         "Jewellery details",

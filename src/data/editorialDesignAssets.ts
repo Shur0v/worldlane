@@ -1,18 +1,18 @@
 // Slot-specific crops from the Beauty, Culture, and Lifestyle Figma frames.
 export const editorialCrops: Record<string, { height: string; width: string; top: string; left: string }> = {
-  "8618/e087a.png": {
+  "8618/e087a.webp": {
     "height": "139.83%",
     "width": "100%",
     "top": "-39.79%",
     "left": "0.01%"
   },
-  "8655/00dcb.png": {
+  "8655/00dcb.webp": {
     "height": "202.49%",
     "width": "100%",
     "top": "-32.5%",
     "left": "0.01%"
   },
-  "8747/667c8.png": {
+  "8747/667c8.webp": {
     "height": "316.52%",
     "width": "100%",
     "top": "-35.84%",
@@ -30,7 +30,7 @@ export const editorialCrops: Record<string, { height: string; width: string; top
     "top": "-37.41%",
     "left": "0.06%"
   },
-  "3244/ee9bb.png": {
+  "3244/ee9bb.webp": {
     "height": "100%",
     "width": "111.14%",
     "top": "0%",
@@ -66,7 +66,7 @@ export const editorialCrops: Record<string, { height: string; width: string; top
     "top": "-112.69%",
     "left": "-6.64%"
   },
-  "5694/6c987.png": {
+  "5694/6c987.webp": {
     "height": "110.21%",
     "width": "110.82%",
     "top": "-4.07%",
@@ -84,67 +84,67 @@ export const editorialCrops: Record<string, { height: string; width: string; top
     "top": "-34.05%",
     "left": "-0.03%"
   },
-  "6366/bde26.png": {
+  "6366/bde26.webp": {
     "height": "108.52%",
     "width": "115.19%",
     "top": "-4.28%",
     "left": "-9.38%"
   },
-  "6366/8633e.png": {
+  "6366/8633e.webp": {
     "height": "108.52%",
     "width": "115.19%",
     "top": "-4.28%",
     "left": "-9.38%"
   },
-  "6366/d3ecc.png": {
+  "6366/d3ecc.webp": {
     "height": "108.52%",
     "width": "115.19%",
     "top": "-4.28%",
     "left": "-9.38%"
   },
-  "6392/1edad.png": {
+  "6392/1edad.webp": {
     "height": "130.89%",
     "width": "100%",
     "top": "0.04%",
     "left": "-0.22%"
   },
-  "6392/97eb3.png": {
+  "6392/97eb3.webp": {
     "height": "232.04%",
     "width": "100%",
     "top": "0.15%",
     "left": "0.07%"
   },
-  "6440/40d18.png": {
+  "6440/40d18.webp": {
     "height": "100.13%",
     "width": "61.34%",
     "top": "-0.19%",
     "left": "19.32%"
   },
-  "6440/52b83.png": {
+  "6440/52b83.webp": {
     "height": "266.69%",
     "width": "100%",
     "top": "-0.21%",
     "left": "-0.03%"
   },
-  "6440/339d4.png": {
+  "6440/339d4.webp": {
     "height": "152.19%",
     "width": "100%",
     "top": "-39.27%",
     "left": "0.01%"
   },
-  "6532/0b985.png": {
+  "6532/0b985.webp": {
     "height": "316.52%",
     "width": "100%",
     "top": "-216.49%",
     "left": "0%"
   },
-  "6532/c9f91.png": {
+  "6532/c9f91.webp": {
     "height": "196.62%",
     "width": "100%",
     "top": "-14.35%",
     "left": "0.03%"
   },
-  "6611/1ec87.png": {
+  "6611/1ec87.webp": {
     "height": "227.48%",
     "width": "100%",
     "top": "-127.45%",
@@ -156,13 +156,13 @@ export const editorialCrops: Record<string, { height: string; width: string; top
     "top": "0%",
     "left": "-50.68%"
   },
-  "7692/2ebfa.png": {
+  "7692/2ebfa.webp": {
     "height": "118.71%",
     "width": "100%",
     "top": "-3.7%",
     "left": "0%"
   },
-  "7860/07987.png": {
+  "7860/07987.webp": {
     "height": "149.25%",
     "width": "100%",
     "top": "-0.16%",
@@ -174,7 +174,7 @@ export const editorialCrops: Record<string, { height: string; width: string; top
     "top": "-20.22%",
     "left": "0%"
   },
-  "8011/e619b.png": {
+  "8011/e619b.webp": {
     "height": "316.52%",
     "width": "100%",
     "top": "-85.98%",
@@ -201,7 +201,7 @@ export const editorialCrops: Record<string, { height: string; width: string; top
 };
 export const editorialImages = {
   "3244": [
-    "ee9bb.png"
+    "ee9bb.webp"
   ],
   "3286": [
     "d5f42.png",
@@ -209,7 +209,7 @@ export const editorialImages = {
   ],
   "3347": [
     "6b2a6.png",
-    "65a0d.png",
+    "65a0d.webp",
     "686ed.png",
     "8f5d6.png"
   ],
@@ -220,9 +220,9 @@ export const editorialImages = {
     "ccdfe.png"
   ],
   "3516": [
-    "1f85f.png",
-    "4848e.png",
-    "31db6.png"
+    "1f85f.webp",
+    "4848e.webp",
+    "31db6.webp"
   ],
   "3578": [
     "3d8b3.png",
@@ -239,11 +239,11 @@ export const editorialImages = {
     "6fc06.png"
   ],
   "3978": [
-    "036ee.png"
+    "036ee.webp"
   ],
   "4020": [
-    "da26c.png",
-    "b9765.png",
+    "da26c.webp",
+    "b9765.webp",
     "0fab1.png"
   ],
   "4094": [
@@ -257,9 +257,9 @@ export const editorialImages = {
     "f0c5b.png"
   ],
   "4221": [
-    "daf5b.png",
-    "50c8b.png",
-    "65a0d.png"
+    "daf5b.webp",
+    "50c8b.webp",
+    "65a0d.webp"
   ],
   "4289": [
     "234c8.png",
@@ -276,16 +276,16 @@ export const editorialImages = {
     "632dd.png"
   ],
   "5653": [
-    "00918.png"
+    "00918.webp"
   ],
   "5694": [
-    "a7284.png",
-    "6c987.png",
+    "a7284.webp",
+    "6c987.webp",
     "6b227.png"
   ],
   "5768": [
-    "a6da4.png",
-    "4f64d.png"
+    "a6da4.webp",
+    "4f64d.webp"
   ],
   "5793": [
     "d28cf.png",
@@ -294,7 +294,7 @@ export const editorialImages = {
     "7f074.png"
   ],
   "5866": [
-    "7a835.png",
+    "7a835.webp",
     "eae0b.png",
     "06105.png"
   ],
@@ -313,43 +313,43 @@ export const editorialImages = {
     "eca46.png"
   ],
   "6334": [
-    "c5788.png"
+    "c5788.webp"
   ],
   "6366": [
-    "bde26.png",
-    "8633e.png",
-    "d3ecc.png"
+    "bde26.webp",
+    "8633e.webp",
+    "d3ecc.webp"
   ],
   "6392": [
-    "1edad.png",
-    "97eb3.png",
-    "49893.png"
+    "1edad.webp",
+    "97eb3.webp",
+    "49893.webp"
   ],
   "6440": [
-    "40d18.png",
-    "52b83.png",
-    "339d4.png",
-    "5ce0b.png"
+    "40d18.webp",
+    "52b83.webp",
+    "339d4.webp",
+    "5ce0b.webp"
   ],
   "6532": [
-    "0b985.png",
-    "9941b.png",
-    "c5b79.png",
-    "c9f91.png"
+    "0b985.webp",
+    "9941b.webp",
+    "c5b79.webp",
+    "c9f91.webp"
   ],
   "6611": [
-    "dfbce.png",
-    "eaa50.png",
-    "c9f91.png",
-    "4dbd6.png",
-    "0b1d8.png",
-    "bf4ca.png",
-    "7bee3.png",
-    "a6b25.png",
-    "41297.png",
-    "1ec87.png",
-    "510b1.png",
-    "f898b.png"
+    "dfbce.webp",
+    "eaa50.webp",
+    "c9f91.webp",
+    "4dbd6.webp",
+    "0b1d8.webp",
+    "bf4ca.webp",
+    "7bee3.webp",
+    "a6b25.webp",
+    "41297.webp",
+    "1ec87.webp",
+    "510b1.webp",
+    "f898b.webp"
   ],
   "7011": [
     "301b0.png",
@@ -398,7 +398,7 @@ export const editorialImages = {
     "659c1.png",
     "1abfe.png",
     "1d5fd.png",
-    "8b504.png",
+    "8b504.webp",
     "91fcd.png",
     "d8359.png",
     "f46b7.png",
@@ -408,7 +408,7 @@ export const editorialImages = {
     "7e832.png"
   ],
   "7692": [
-    "2ebfa.png"
+    "2ebfa.webp"
   ],
   "7733": [
     "98f88.png",
@@ -422,7 +422,7 @@ export const editorialImages = {
   "7860": [
     "a50d9.png",
     "49ff9.png",
-    "07987.png",
+    "07987.webp",
     "bf683.png"
   ],
   "7939": [
@@ -432,11 +432,11 @@ export const editorialImages = {
     "ed22d.png"
   ],
   "8011": [
-    "e619b.png"
+    "e619b.webp"
   ],
   "8032": [
-    "d3fd6.png",
-    "d57d1.png",
+    "d3fd6.webp",
+    "d57d1.webp",
     "51179.png"
   ],
   "8094": [
@@ -461,24 +461,24 @@ export const editorialImages = {
     "705d5.png"
   ],
   "8618": [
-    "e087a.png"
+    "e087a.webp"
   ],
   "8655": [
-    "00dcb.png",
-    "007bb.png",
-    "667c8.png",
+    "00dcb.webp",
+    "007bb.webp",
+    "667c8.webp",
     "7f516.png"
   ],
   "8747": [
-    "667c8.png",
+    "667c8.webp",
     "4b7eb.png",
     "9f3a9.png",
     "5febc.png",
-    "1080d.png"
+    "1080d.webp"
   ],
   "8820": [
     "82be9.png",
-    "81b78.png",
+    "81b78.webp",
     "ee654.png"
   ],
   "8882": [
@@ -486,7 +486,7 @@ export const editorialImages = {
     "45426.png",
     "27042.png",
     "d4c57.png",
-    "38f44.png",
+    "38f44.webp",
     "6a8e7.png",
     "5fa4a.png",
     "c406d.png",

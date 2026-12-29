@@ -49,7 +49,7 @@ export const editorialPages = {
     cover: story("beauty", "8618", 0, coverTitle, { byline: "Sara Hussain" }),
     latest: [story("beauty", "8655", 0, hosting), ...[1, 2, 3].map(index => story("beauty", "8655", index, social))],
     feature: story("beauty", "8747", 0, "Forget Paris—Buyers, Tastemakers, and Trend Forecasters Are Saying Spring 2027 Trends Start in This City", { byline: "Sara Hussain", displayDate: "8 August 2026" }),
-    features: trendCards("beauty", "8747").map((article, index) => index === 2 ? { ...article, imageLayers: [{ src: "/images/home/1080d.png" }] } : article),
+    features: trendCards("beauty", "8747").map((article, index) => index === 2 ? { ...article, imageLayers: [{ src: "/images/home/1080d.webp" }] } : article),
     videos: videos("beauty", "8820"),
     more: more("beauty", "8882"),
   },

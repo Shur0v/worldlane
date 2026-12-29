@@ -26,9 +26,9 @@ export function detailContent(article: HomeArticle) {
 
 export function editableLegacyBody(article: HomeArticle, detail: ReturnType<typeof detailContent>): ArticleSection[] {
   const photos = detail.isCover ? [
-    { src: '/images/home/16b06.png', alt: 'Sara Tendulkar framed by white flowers' },
-    { src: '/images/home/e609b.png', alt: 'Sara Tendulkar holding a white blossom' },
-    { src: '/images/home/19fb8.png', alt: 'Sara Tendulkar in an embroidered dress' },
+    { src: '/images/home/16b06.webp', alt: 'Sara Tendulkar framed by white flowers' },
+    { src: '/images/home/e609b.webp', alt: 'Sara Tendulkar holding a white blossom' },
+    { src: '/images/home/19fb8.webp', alt: 'Sara Tendulkar in an embroidered dress' },
   ] : article.galleryImages || [];
   const image = (index: number) => photos[index] ? { ...photos[index], name: photos[index].alt || article.title } : null;
   const paragraphs = (parts: string[], key: string): TextSection[] => parts.map((text, index) => ({ id: `${key}-${index}`, kind: 'paragraph', text }));

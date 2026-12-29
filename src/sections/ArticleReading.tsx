@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ArticleDetailHeader, ArticleDetailPhoto, type ArticleHeadingFields } from '@/src/components/ArticleDetailHeader';
 import { ArticleDetailBody } from './ArticleDetailBody';
+import { readingPhotos } from '@/src/editorial/readingPhotos';
+import type { Story } from '@/src/editorial/catalog';
 import type { HomeArticle } from '@/src/data/home';
 import type { ArticleLayout } from '@/src/utils/articleNavigation';
 import '@/src/styles/article-detail.css';
@@ -17,6 +19,7 @@ export function ArticleReading({ article, layout, headingFields, coverControls, 
   fullWidth?: boolean;
   preview?: boolean;
 }) {
+  if ('scope' in article && !preview) article = readingPhotos(article as Story);
   const heading = <ArticleDetailHeader article={article} layout={layout} fields={headingFields} />;
   const cover = <ArticleDetailPhoto article={article} layout={layout} controls={coverControls} />;
   return <div className="article-reading-viewport">

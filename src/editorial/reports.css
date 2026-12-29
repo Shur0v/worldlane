@@ -1,0 +1,64 @@
+.article-body .wl-report {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding-block: 26px;
+  border-block: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.wl-report h2 {
+  font: 400 clamp(26px, 3vw, 38px)/1.15 var(--font-display);
+  text-wrap: balance;
+}
+.wl-report table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font: 400 15px/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.wl-report :is(th, td) {
+  vertical-align: top;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.wl-report th {
+  width: 36%;
+  font-weight: 600;
+}
+.wl-report tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.article-body .wl-report--case {
+  border: 0;
+  border-inline-start: 3px solid var(--accent);
+  padding: 6px 0 6px 24px;
+}
+.article-body .wl-report--case p {
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.5;
+}
+.article-body .wl-report--funding {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  padding: clamp(16px, 3vw, 32px);
+}
+.wl-report--job h2 {
+  font-style: italic;
+}
+.article-body .wl-report--directory table {
+  border-top: 2px solid var(--ink);
+}
+.article-body .wl-report--brief h2 {
+  color: var(--accent);
+  font-size: 28px;
+}
+.article-body .wl-report--brief {
+  padding-block: 18px;
+}
+.article-body .wl-report--brief p {
+  max-width: 74ch;
+}
+.article-body .wl-report--directory + section {
+  overflow-wrap: anywhere;
+}

@@ -16,9 +16,9 @@ const paragraph = (id: string, text: string): TextSection => ({ id, kind: 'parag
 const heading = (id: string, text: string): TextSection => ({ id, kind: 'heading', text });
 
 const samplePhotos: AdminImage[] = [
-  { src: '/images/home/16b06.png', name: 'WORLDLANE editorial portrait' },
-  { src: '/images/home/e609b.png', name: 'WORLDLANE portrait detail' },
-  { src: '/images/home/19fb8.png', name: 'WORLDLANE embroidered dress' },
+  { src: '/images/home/16b06.webp', name: 'WORLDLANE editorial portrait' },
+  { src: '/images/home/e609b.webp', name: 'WORLDLANE portrait detail' },
+  { src: '/images/home/19fb8.webp', name: 'WORLDLANE embroidered dress' },
 ];
 
 export function articleSample(layout: ArticleLayout): HomeArticle {
@@ -44,7 +44,7 @@ export function articleSample(layout: ArticleLayout): HomeArticle {
     id: 'reading-layout-sample', slug: '', title: 'A New Chapter for Jamdani, From the Loom to a Dhaka Studio',
     excerpt: 'A weaver in Rupganj and a designer in Dhaka work out how to turn a handwoven cloth into a jacket while crediting the people who made it.',
     category: 'fashion', categoryLabel: 'Fashion', authorId: 'icona-editorial', byline: 'WORLDLANE Editorial',
-    heroImage: '/images/home/d6210.png', coverAlt: 'An editorial portrait of a woman wearing a gold cape',
+    heroImage: '/images/home/d6210.webp', coverAlt: 'An editorial portrait of a woman wearing a gold cape',
     publishedAt: '2026-10-03', readTime: articleReadTime(articleWordCount(sections)), tags: [],
     managed: true, readingLayout: layout, readingSections: sections,
   };

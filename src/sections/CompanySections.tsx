@@ -1,4 +1,5 @@
 "use client";
+import { homeImageFile } from '@/src/data/homeImageFile';
 import { ImageCard } from "@/src/components/ImageCard";
 import { SectionWrapper } from "@/src/layouts/SectionWrapper";
 import { NewsletterContent } from "./NewsletterSection";
@@ -20,7 +21,7 @@ export function CompanyHero({
   return (
     <section className={`company-hero company-hero--${kind}`}>
       <ImageCard
-        src={`/images/home/${kind === "career" ? "95fb9" : "d98fc"}.png`}
+        src={'/images/home/' + homeImageFile(kind === "career" ? "95fb9" : "d98fc")}
         alt={
           kind === "career"
             ? "WORLDLANE fashion contributors"

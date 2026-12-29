@@ -1,0 +1,435 @@
+.wp-profile .sd {
+  margin-top: 30px;
+  scroll-margin-top: 72px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sd
+  :where(
+    .sd-top,
+    nav,
+    .sd-title,
+    .sd-actions,
+    .sd-add,
+    .sd-primary,
+    .sd-remove,
+    .sd-links button,
+    .sd-checks,
+    .sd-checks label,
+    summary,
+    .sd-report li
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sd .sd-top,
+.sd .sd-title,
+.sd .sd-links button {
+  justify-content: space-between;
+}
+.sd .sd-top {
+  padding: 25px 32px 16px;
+}
+.sd h2 {
+  margin-top: 3px;
+  font-size: 33px;
+}
+.sd .sd-progress {
+  display: grid;
+  gap: 6px;
+  width: 154px;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.sd progress {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  background: var(--inset);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.sd progress::-webkit-progress-bar {
+  background: var(--inset);
+}
+.sd progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 5px;
+}
+.sd progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.sd nav {
+  gap: 0;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+}
+.sd nav button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  padding: 12px 0 15px;
+  margin-bottom: -1px;
+}
+.sd nav button:is([aria-pressed='true'], :hover) {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.sd .sd-body {
+  padding: 26px 32px 29px;
+}
+.sd h3 {
+  font: 400 29px/1.2 var(--font-display);
+}
+.sd h4,
+.sd legend {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+.sd p,
+.sd a {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 7px 0;
+  color: var(--muted);
+}
+.sd .sd-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.sd .sd-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sd .sd-links button {
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  padding: 15px;
+  border-radius: 12px;
+  color: #103044;
+  background: #daf0ea;
+}
+.sd .sd-links button:nth-child(2) {
+  background: #fff0cb;
+}
+.sd .sd-links button:nth-child(3) {
+  background: #e1ebff;
+}
+.sd .sd-links button:nth-child(4) {
+  background: #ffe2d7;
+}
+.dark .sd .sd-links button {
+  background: #18433f;
+  color: #acf1de;
+}
+.dark .sd .sd-links button:nth-child(2) {
+  background: #423622;
+  color: #ffdf93;
+}
+.dark .sd .sd-links button:nth-child(3) {
+  background: #22395e;
+  color: #cddfff;
+}
+.dark .sd .sd-links button:nth-child(4) {
+  background: #55332b;
+  color: #ffccba;
+}
+.sd .sd-links button:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.sd svg {
+  flex: none;
+}
+.sd .sd-primary,
+.sd .sd-add,
+.sd .sd-actions button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 28px;
+  background: var(--inset);
+  color: var(--ink);
+}
+.sd .sd-primary,
+.sd .sd-actions .sd-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.sd .sd-primary:hover {
+  background: var(--accent-hover);
+}
+.sd .sd-overview .sd-primary {
+  margin-top: 18px;
+}
+.sd .sd-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 18px 0 24px;
+}
+.sd label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.sd .sd-fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.sd :is(input:not([type='checkbox']), select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 0 11px;
+  background: var(--paper);
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+}
+.dark .sd :is(input, select) {
+  color-scheme: dark;
+}
+.sd :is(input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sd input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.sd .sd-record {
+  border-top: 1px solid var(--rule);
+  padding: 0 0 20px;
+  min-width: 0;
+  margin-top: 22px;
+}
+.sd legend {
+  padding-right: 15px;
+  margin: 0;
+}
+.sd .sd-checks,
+.sd .sd-actions,
+.sd .sd-title {
+  flex-wrap: wrap;
+}
+.sd .sd-checks {
+  gap: 14px 22px;
+  margin: 14px 0;
+}
+.sd .sd-actions {
+  margin-top: 24px;
+}
+.sd .sd-remove,
+.sd [role='alert'] {
+  color: var(--warning);
+  font-size: 14px;
+}
+.sd .sd-remove {
+  padding: 7px 0;
+  margin-top: 10px;
+}
+.sd .sd-filter {
+  display: block;
+  max-width: 310px;
+  margin-top: 20px;
+}
+.sd .sd-filter select {
+  margin-top: 6px;
+}
+.sd .sd-summary {
+  margin-top: 18px;
+  font-size: 17px;
+}
+.sd .sd-summary strong {
+  color: var(--accent);
+  font-size: 23px;
+}
+.sd .sd-target {
+  border-bottom: 1px solid var(--rule);
+}
+.sd summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 17px 0;
+}
+.sd summary::-webkit-details-marker {
+  display: none;
+}
+.sd summary span:first-child {
+  flex: 1;
+}
+.sd summary strong {
+  display: block;
+  font: 400 22px/1.3 var(--font-display);
+}
+.sd summary small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.sd .sd-count {
+  text-align: right;
+  font-weight: 600;
+  font-size: 15px;
+}
+.sd details[open] summary svg {
+  transform: rotate(180deg);
+}
+.sd .sd-report {
+  background: var(--paper);
+  padding: 15px 22px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.sd .sd-report li {
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.sd .sd-report li p {
+  margin: 3px 0 0;
+}
+.sd [data-state] {
+  text-align: center;
+  min-width: 78px;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 12px;
+  background: var(--inset);
+  color: var(--muted);
+  padding: 3px 6px;
+}
+.sd [data-state='Gap'] {
+  background: #ffded4;
+  color: #8b331b;
+}
+.sd [data-state='Met'] {
+  background: #cdeee3;
+  color: #145644;
+}
+.sd [data-match='true'],
+.sd a {
+  color: var(--accent);
+}
+.sd a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sd .sd-task {
+  margin: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+.sd p.sd-privacy {
+  margin: 22px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 930px) {
+  .sd nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px 12px;
+  }
+  .sd .sd-overview {
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  .sd .sd-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .wp-profile .sd {
+    margin-top: 18px;
+  }
+  .sd .sd-top,
+  .sd .sd-body {
+    padding: 18px 16px;
+  }
+  .sd h2,
+  .sd h3 {
+    font-size: 24px;
+  }
+  .sd .sd-progress {
+    font-size: 12px;
+    width: 94px;
+    flex: none;
+  }
+  .sd nav {
+    padding: 0 8px 10px;
+    gap: 4px;
+  }
+  .sd nav button {
+    font-size: clamp(12px, 3.3vw, 14px);
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 1px 6px;
+  }
+  .sd .sd-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sd .sd-links {
+    gap: 8px;
+  }
+  .sd .sd-links button {
+    font-size: 14px;
+    padding: 12px;
+    align-items: start;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .sd .sd-report {
+    padding: 12px;
+  }
+  .sd .sd-report li {
+    display: grid;
+    gap: 6px;
+  }
+  .sd [data-state] {
+    justify-self: start;
+  }
+  .sd summary strong {
+    font-size: 18px;
+  }
+  .sd summary {
+    gap: 5px;
+  }
+  .sd summary small {
+    font-size: 12px;
+  }
+  .sd .sd-count {
+    max-width: 118px;
+    font-size: 14px;
+  }
+  .sd .sd-actions button,
+  .sd .sd-primary {
+    padding: 10px 14px;
+  }
+}

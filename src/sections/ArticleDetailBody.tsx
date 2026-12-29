@@ -1,4 +1,9 @@
 import { Resources } from '@/src/editorial/Resources';
+import { journey } from '@/src/editorial/journey';
+import { contextFor } from '@/src/editorial/phaseTasks';
+import { prepareReport, ReportPanel } from '@/src/editorial/Reports';
+import { japanCampuses } from '@/src/editorial/japan';
+import { ArticleStepper } from '@/src/components/ArticleStepper';
 import type { Story } from '@/src/editorial/catalog';
 import React from 'react';
 import type { HomeArticle } from '@/src/data/home';
@@ -71,6 +76,48 @@ export function ArticleDetailBody({ article, wide = false, preview }: { article:
     {visibleArticleSections(article.readingSections).map(row => <ArticleBodyRow key={row.id} row={row} wide={wide} preview={preview} />)}
   </div>;
   const detail = detailContent(article);
+  if ('scope' in article && !preview) {
+    const story=article as Story;
+    const {steps, report}=prepareReport(story,journey(story));
+    const directory=story.kicker==='Campus directory';
+    const kind=directory?'directory':story.listing?.kind==='job'?'job':
+      /scholarship|funding|cost|bursary|award/i.test(story.title)?'funding':
+      story.readingLayout===2?'brief':'case';
+    const panel=report && <ReportPanel report={report} kind={kind}/>;
+    const universities=directory && story.destinationName==='Japan'
+      ? japanCampuses.filter(s=>s.prefecture===story.title.split(' — ')[0]) : undefined;
+    const entries=directory && !universities ? (story.destinationName==='United States'
+      ? detail.secondBody.split('\n\n')
+      : [...detail.firstBody.split('\n\n'), ...detail.secondBody.split('\n\n').slice(0,-1)]) : [];
+    const section=(i:number)=><section id={'step-'+i} tabIndex={-1} className="article-text-block">
+       <h2>{steps[i].heading}</h2>
+       {steps[i].paragraphs.map((p,n)=><p key={n}>{p}</p>)}
+    </section>;
+    return <div className="article-body">
+      <div className="article-intro">
+        <ArticleStepper key={article.slug} steps={steps} slug={article.slug} context={contextFor(story)}/>
+        {directory && <p><a className="underline" href="#campus-list">Jump to the campus list ↓</a></p>}
+        <Resources story={story}/>
+      </div>
+      {wide ? <div id="subscribe" className="article-inline-newsletter"><NewsletterContent /></div> : <Advertisement className="article-inline-showcase" label small />}
+      {kind==='case' && panel}
+      {section(0)}
+      {(directory || kind==='brief') && panel}
+      {section(1)}
+      {kind==='funding' && panel}
+      <ArticleDetailGallery article={article} wide={wide}/>
+      {kind==='job' && panel}
+      {!report && detail.galleryBody && <p>{detail.galleryBody}</p>}
+      {section(2)}
+      <div className="article-story-split">{section(3)}<ArticlePortrait article={article} wide={wide}/></div>
+      {directory && <section className="article-text-block" id="campus-list" tabIndex={-1}>
+        <h2>{universities?'Universities and degree levels':story.destinationName==='United States'?detail.secondHeading:detail.firstHeading}</h2>
+        {universities?.map(s=><p key={s.id}><a className="underline" href={s.href}>{s.name}</a> · {s.label}</p>)}
+        {entries.map((entry,i)=><p key={i}>{entry}</p>)}
+      </section>}
+      <p><a className="underline" href="#journey">Back to your steps ↑</a></p>
+    </div>;
+  }
   if (article.managedBlocks) return <div className="article-body">
     <div className="article-intro">{(article.content || '').split('\n\n').filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
     {article.managedBlocks.map(block => <section className="article-text-block" key={block.id}>

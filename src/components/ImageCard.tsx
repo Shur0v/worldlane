@@ -45,6 +45,7 @@ export function ImageCard({
 }: ImageCardProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const reference = useDesignPreviewPath();
+  const editorial = !reference && /^\/images\/editorial\/(features|commons|plates)\//.test(src);
   const scopedFrame = useImageFrame(imageSection, imagePosition);
   const ratio = frame || (useFrame && !decorative ? scopedFrame : undefined);
   const designedArtwork = reference || decorative || src.startsWith('/images/');
@@ -105,10 +106,19 @@ export function ImageCard({
             referrerPolicy="no-referrer"
             onError={() => setFailedSource(src)}
             className={cn(
+              editorial && !src.endsWith('.svg') && 'brightness-[1.015] contrast-[1.025] saturate-[0.97]',
               reference && 'object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]',
               imageClassName
             )}
           />
+          {editorial && (
+            <span aria-hidden="true" className="pointer-events-none absolute"
+              style={{ right: '4%', bottom: '6%', width: 'clamp(42px, 16%, 108px)', aspectRatio: '490 / 130',
+                filter: 'drop-shadow(0 1px 3px #081a2dcc)', opacity: 0.84 }}>
+              <span className="absolute inset-0 bg-white"
+                style={{ mask: 'url(/images/branding/worldlane-logo.svg) center / contain no-repeat' }} />
+            </span>
+          )}
           {/* Subtle editorial photo overlay sheen */}
           <div className="absolute inset-0 bg-neutral-900/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
         </>

@@ -1,8 +1,23 @@
+import { homeImageFile } from '@/src/data/homeImageFile';
 import type { HomeArticle } from '@/src/data/home';
 import { countries, type Audience, type Country } from '@/src/utils/countryNavigation';
 import { guides } from './guides';
+import { featurePhotos } from './readingPhotos';
 import resources from './destinations.json';
 import entries from './listings.json';
+import canadaGuides from './canada-guides.json';
+import campuses from './canada-campuses.json';
+import jobs from './canada-jobs.json';
+import study from './canada-study.json';
+import usGuides from './usa-guides.json';
+import usCampuses from './usa-campuses.json';
+import usStudy from './usa-study.json';
+import usJobs from './usa-careers.json';
+import seasonal from './usa-seasonal.json';
+import jpStudy from './japan-study.json';
+import jpJobs from './japan-jobs.json';
+import jpGuides from './japan-guides.json';
+import { prefectures } from './japan';
 import { validateListing, visibleTo, type Listing, type Scope } from './engine';
 
 export const listings = (entries as unknown[]).filter(
@@ -36,8 +51,9 @@ function article(
   source?: Story['source'],
   listing?: Listing,
 ): Story {
-  const date = listing?.reviewed.slice(0, 10) || editionDate;
-  const photo = (n: number) => '/images/home/' + photos[(index + n) % photos.length] + '.png';
+  const date = listing?.reviewed.slice(0, 10) || (/^(usa|japan)-/.test(slug) ? '2026-12-29' : editionDate);
+  const cover = featurePhotos(slug)?.[0];
+  const photo = (n: number) => '/images/home/' + homeImageFile(photos[(index + n) % photos.length]);
   return {
     id: 'wl-' + slug,
     slug,
@@ -60,9 +76,12 @@ function article(
       year: 'numeric',
       timeZone: 'UTC',
     }),
-    readTime: '1 min read',
+    readTime:
+      Math.max(2, Math.ceil(([intro, first, second].join(' ').split(/\s+/).length + 240) / 220)) +
+      ' min read',
     readingLayout: layout,
-    heroImage: photo(0),
+    heroImage: cover?.src ?? photo(0),
+    coverAlt: cover?.alt,
     galleryImages: [1, 2, 3].map((n) => ({ src: photo(n), alt: '' })),
     tags: [
       topic,
@@ -134,16 +153,52 @@ export const directories = countries.flatMap((country, i) =>
     );
   }),
 );
+const canada = countries.find((c) => c.label === 'Canada')!;
+const usa = countries.find((c) => c.label === 'United States')!;
+const japan = countries.find((c) => c.label === 'Japan')!;
+export const japanListings = [...jpStudy, ...jpJobs] as Listing[];
+export const usListings = [...usStudy, ...usJobs, ...seasonal] as Listing[];
+export const canadaListings = [...study, ...jobs] as Listing[];
+function countryGuides(country: Country, data: typeof canadaGuides): Story[] {
+  return data.map((entry, index) => {
+    const story = article(
+      (country === japan ? 'japan-' : country === usa ? 'usa-' : 'canada-') + slugify(entry.title),
+      entry.title,
+      entry.scope === 'study' ? 'study' : 'work',
+      entry.topic,
+      entry.lead,
+      entry.body,
+      entry.next,
+      index,
+      ([1, 2, 3] as const)[index % 3],
+      country,
+      { name: new URL(entry.url).hostname.replace(/^www\./, ''), url: entry.url },
+    );
+    return {
+      ...story,
+      detail: { ...story.detail!, firstHeading: entry.heading, secondHeading: entry.action },
+      tags: [...story.tags, 'Bangladesh', entry.body, entry.next],
+    };
+  });
+}
+const canadaStories = countryGuides(canada, [...canadaGuides, ...campuses]);
+const usStories = countryGuides(usa, [...usGuides, ...usCampuses]);
+const japanStories = countryGuides(japan, [...jpGuides, ...prefectures]);
+
 export function listingArticle(item: Listing) {
   return article(
     'opening-' + item.id,
     item.title,
     item.audience,
-    item.kind,
+    item.country === 'Japan'
+      ? item.kind === 'intake'
+        ? 'University intakes'
+        : item.terms.Type || 'Technology jobs'
+      : item.kind,
     item.summary,
     item.requirements,
     item.instructions,
-    0,
+    Math.max(0, canadaListings.indexOf(item), usListings.indexOf(item), japanListings.indexOf(item)),
     3,
     countries.find((c) => c.label === item.country),
     { name: item.organization, url: item.source },
@@ -153,11 +208,59 @@ export function listingArticle(item: Listing) {
 export const stories = [...directories, ...preparation];
 export const staticStories = [
   ...stories,
+  ...canadaStories,
+  ...canadaListings.map(listingArticle),
+  ...usStories,
+  ...usListings.map(listingArticle),
+  ...japanStories,
+  ...japanListings.map(listingArticle),
   ...listings.filter((i) => !validateListing(i, countries) && i.status === 'approved').map(listingArticle),
 ];
 
-export function selectStories(mode: Audience, country: Country | undefined, active: Listing[]) {
-  const items = [...active.map(listingArticle), ...stories].filter(
+export function selectStories(
+  mode: Audience,
+  country: Country | undefined,
+  active: Listing[],
+  now: number | null = null,
+) {
+  if (country?.label === 'Canada' || country?.label === 'United States' || country?.label === 'Japan') {
+    const guides =
+      country.label === 'Japan' ? japanStories : country.label === 'Canada' ? canadaStories : usStories;
+    const upcoming =
+      country.label === 'Japan' && now
+        ? japanListings
+            .filter((item) => item.kind === 'intake' && Date.parse(item.opens) > now)
+            .map((item) => ({
+              ...listingArticle(item),
+              listing: undefined,
+              kicker: 'Upcoming intakes',
+              categoryLabel: 'Upcoming intakes',
+            }))
+        : [];
+    const local = active.filter((a) => a.country === country.label);
+    // Alternate news, guidance and campus references in the existing slots.
+    const groups = [
+      guides.filter((a) => a.scope === 'study' && a.kicker !== 'Campus directory'),
+      local.filter((a) => a.audience === 'work').map(listingArticle),
+      local.filter((a) => a.audience === 'study').map(listingArticle),
+      guides.filter((a) => a.scope === 'work'),
+      upcoming,
+      guides.filter((a) => a.kicker === 'Campus directory'),
+      directories.filter((a) => a.destinationName === country.label),
+    ];
+    return Array.from({ length: Math.max(...groups.map((g) => g.length)) }, (_, i) =>
+      groups.flatMap((g) => (g[i] && visibleTo(g[i].scope, mode) ? [g[i]] : [])),
+    ).flat();
+  }
+  const items = [
+    ...active
+      .filter(
+        (item) =>
+          !canadaListings.includes(item) && !usListings.includes(item) && !japanListings.includes(item),
+      )
+      .map(listingArticle),
+    ...stories,
+  ].filter(
     (a) =>
       visibleTo(a.scope, mode) && (!country || !a.destinationName || a.destinationName === country.label),
   );
@@ -218,16 +321,17 @@ export function slotStories(
     if (section === 'read-now' && kicker === 'Preparation') kicker = 'Application preparation';
     if (section === 'beauty' && position === 'portrait' && kicker === 'Interviews')
       kicker = 'International interview preparation';
-    // Artwork and media belong to the original layout slot.
+    // Keep the slot's framing for stock artwork only.
+    const featured = featurePhotos(story.slug)?.[0];
     return {
       ...sample,
       ...story,
       kicker,
       id: story.id + '-' + i,
-      heroImage: sample.heroImage,
-      thumbnail: sample.thumbnail,
-      imageCrop: sample.imageCrop,
-      imageLayers: sample.imageLayers,
+      heroImage: featured?.src ?? sample.heroImage,
+      thumbnail: featured ?? sample.thumbnail,
+      imageCrop: featured ? undefined : sample.imageCrop,
+      imageLayers: featured ? undefined : sample.imageLayers,
       videoUrl: sample.videoUrl,
     };
   });

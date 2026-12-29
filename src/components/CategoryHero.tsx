@@ -49,7 +49,7 @@ export function CategoryHero({
             <div className="people-cover-layers" aria-hidden="true">
               <span>{managedPage?.content?.heading || "WORLDLANE PEOPLE"}</span>
               <ImageCard
-                src="/images/home/da34f.png"
+                src="/images/home/da34f.webp"
                 alt=""
                 aspectRatio="auto"
                 crop={story.imageCrop}

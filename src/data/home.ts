@@ -1,3 +1,4 @@
+import { homeImageFile } from '@/src/data/homeImageFile';
 import { Article, ARTICLES } from './articles';
 import { imageCrops } from './imageCrops';
 import type { ArticleDestination } from './imagePositions';
@@ -51,12 +52,12 @@ function story(
     ...existing,
     id,
     title,
-    heroImage: `/images/home/${image}.png`,
+    heroImage: '/images/home/' + homeImageFile(image),
     kicker,
     category,
     categoryLabel: category,
     ...extra,
-    imageCrop: imageCrops[`${image}.png`],
+    imageCrop: imageCrops[homeImageFile(image)],
   };
 }
 
@@ -425,7 +426,7 @@ export const living = [
 ];
 export const homeFilms: HomeArticle[] = [
   { ...fashion[1], id: 'jewellery-film', slug: 'jewellery-film', heroImage: '/images/home/117f3.png', category: 'video', categoryLabel: 'Video', videoUrl: '/videos/vid1.mp4', isDemo: true },
-  { ...fashion[0], id: 'runway-film', slug: 'runway-film', title: 'The latest from the runway', heroImage: '/images/home/656e3.png', category: 'video', categoryLabel: 'Video', videoUrl: '/videos/vid2.mp4', isDemo: true },
+  { ...fashion[0], id: 'runway-film', slug: 'runway-film', title: 'The latest from the runway', heroImage: '/images/home/656e3.webp', category: 'video', categoryLabel: 'Video', videoUrl: '/videos/vid2.mp4', isDemo: true },
   { ...fashion[2], id: 'backstage-film', slug: 'backstage-film', title: 'Behind the curtain', heroImage: '/images/home/10797.png', category: 'video', categoryLabel: 'Video', videoUrl: '/videos/vid3.mp4', isDemo: true },
 ];
 export const homeArticles = [

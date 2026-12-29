@@ -1,4 +1,5 @@
 'use client';
+import { homeImageFile } from '@/src/data/homeImageFile';
 import { useSite, useManagedPage } from '@/src/components/SiteProvider';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -28,11 +29,11 @@ function Copy({ id, bold = false }: { id: string; bold?: boolean }) {
 function AboutImage({ image, alt, className = '' }: { image: string; alt: string; className?: string }) {
   return (
     <ImageCard
-      src={`/images/home/${image}.png`}
+      src={'/images/home/' + homeImageFile(image)}
       alt={alt}
       aspectRatio="auto"
       className={className}
-      crop={categoryImageCrops[`${image}.png`]}
+      crop={categoryImageCrops[homeImageFile(image)]}
     />
   );
 }

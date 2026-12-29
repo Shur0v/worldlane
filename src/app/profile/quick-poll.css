@@ -1,0 +1,140 @@
+.wp-profile .qp {
+  margin: 22px 0 4px;
+  padding: 20px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface));
+}
+.qp :is(.qp-top, button, .wp-eyebrow, .qp-actions, .qp-review, .qp-track) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qp .qp-top .wp-eyebrow {
+  display: flex;
+  margin-right: auto;
+}
+.qp .qp-track {
+  gap: 4px;
+}
+.qp .qp-track i {
+  background: var(--rule);
+  border-radius: 4px;
+  height: 5px;
+  width: 15px;
+}
+.qp .qp-track .filled {
+  background: var(--accent);
+}
+.qp :is(small, p) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.qp .qp-toggle,
+.qp .qp-review button {
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.qp .qp-toggle:hover,
+.qp .qp-review button:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+.qp h3 {
+  font: 400 26px/1.2 var(--font-display);
+  margin: 10px 0 16px;
+}
+.qp .qp-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.qp .qp-options button {
+  background: var(--surface);
+  border-radius: 11px;
+  border: 1px solid var(--rule);
+  padding: 12px;
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.35;
+  gap: 10px;
+}
+.qp .qp-options button span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.qp .qp-options button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.qp .qp-options [aria-pressed='true'] span,
+.qp .qp-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.qp .qp-next {
+  padding: 8px 16px;
+  border-radius: 24px;
+}
+.qp .qp-actions {
+  margin: 14px 0 10px;
+  min-height: 37px;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.qp .qp-actions button:not(.qp-next):hover {
+  text-decoration: underline;
+}
+.qp .qp-review {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.qp .qp-review div {
+  flex: 1;
+}
+.qp .qp-review strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.qp [role='status']:not(:empty) {
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.wp-profile .qp-hidden {
+  padding: 9px 16px;
+  background: var(--surface);
+}
+@media (max-width: 980px) {
+  .wp-profile .qp {
+    padding: 15px;
+  }
+  .qp .qp-options {
+    grid-template-columns: 1fr;
+  }
+  .qp .qp-track i {
+    width: 8px;
+  }
+  .qp h3 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 440px) {
+  .qp .qp-top .qp-track {
+    display: none;
+  }
+}

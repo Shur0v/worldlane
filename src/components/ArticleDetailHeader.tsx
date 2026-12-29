@@ -30,7 +30,7 @@ export function ArticleDetailPhoto({ article, layout, controls }: { article: Hom
   const crops = { 1: {height:'181.41%', top:'-13.53%', left:'-0.04%'}, 2: {height:'151.84%', top:'-14.5%', left:'0.08%'}, 3: {height:'101.24%', top:'-0.06%', left:'0.06%', width:'119.97%'} };
   if (!article.heroImage && !controls) return null;
   return <div className={`article-cover article-cover--${layout}`} style={layout === 3 ? undefined : { aspectRatio: ARTICLE_COVERS[layout].join(' / ') }}>
-    {article.heroImage && <ImageCard key={article.id} src={reference && isCover && layout === 3 ? '/images/home/ec214.png' : article.heroImage} alt={article.coverAlt || article.title} aspectRatio="auto" priority sizes={layout === 3 ? '100vw' : '(max-width: 767px) 100vw, 900px'} className="article-cover-image" crop={isCover ? crops[layout] : undefined} useFrame={false} />}
+    {article.heroImage && <ImageCard key={article.id} src={reference && isCover && layout === 3 ? '/images/home/ec214.webp' : article.heroImage} alt={article.coverAlt || article.title} aspectRatio="auto" priority sizes={layout === 3 ? '100vw' : '(max-width: 767px) 100vw, 900px'} className="article-cover-image" crop={isCover ? crops[layout] : undefined} useFrame={false} />}
     {isCover && <span className="article-watermark article-watermark--large" aria-hidden="true" style={{maskImage:'url(/images/branding/worldlane-logo.svg)'}} />}
     {controls}
   </div>;

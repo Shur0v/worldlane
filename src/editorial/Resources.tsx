@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore, useState } from 'react';
 import { useSite } from '@/src/components/SiteProvider';
 import resources from './destinations.json';
 import type { Story } from './catalog';
+import { journey } from './journey';
 
 export const savedKey = 'worldlane.saved.v1';
 export const recentKey = 'worldlane.recent.v1';
@@ -73,6 +74,8 @@ export function Resources({ story }: { story: Story }) {
     }
   }
   const item = story.listing;
+  const japan = item?.country === 'Japan';
+  const upcoming = japan && edition?.audience.now && edition.audience.now < Date.parse(item.opens);
   const open = item && edition?.audience.active.some((a) => a.id === item.id);
   const country = story.destinationName;
   const portal = country && resources[country];
@@ -92,11 +95,33 @@ export function Resources({ story }: { story: Story }) {
     <>
       {item && (
         <p>
-          {item.organization} · {item.location} · {open ? 'Open' : 'Not currently listed'}
+          {item.organization} · {item.location} ·{' '}
+          {upcoming
+            ? 'Upcoming'
+            : open
+              ? japan || item.id.startsWith('us-')
+                ? 'Listed'
+                : 'Open'
+              : 'Not currently listed'}
           <br />
-          Opens {item.opens} · Closes {item.closes}
+          {japan
+            ? Date.parse(item.closes) - Date.parse(item.reviewed) === 7 * 86400000
+              ? 'Worldlane review expires ' + item.closes.slice(0, 10) + ' · May close earlier'
+              : (item.kind === 'intake' && !item.opens.endsWith('Z') && !item.id.startsWith('jp-temple-')
+                  ? 'From ' + item.opens.slice(0, 10) + ' · '
+                  : '') +
+                (item.id.startsWith('jp-woven-') ? 'June start by Feb 1 · August start by ' : 'Apply by ') +
+                item.closes.slice(0, 10) +
+                ' · Confirm cutoff in Japan time at source'
+            : item.id.startsWith('us-')
+              ? (item.kind === 'job' ? 'Worldlane review expires ' : 'Published deadline ') +
+                item.closes.slice(0, 10) +
+                ' · Check current availability at the source'
+              : item.id.startsWith('ca-')
+                ? 'Advertised through ' + item.closes.slice(0, 10) + ' · Confirm the cutoff at the source'
+                : 'Opens ' + item.opens + ' · Closes ' + item.closes}
           <br />
-          Reviewed {item.reviewed}
+          Reviewed {item.reviewed.slice(0, 10)}
           {open && (
             <>
               {' '}
@@ -134,6 +159,9 @@ export function Resources({ story }: { story: Story }) {
         <a className="underline" href={'/contact/?article=' + story.slug}>
           Report a correction
         </a>
+        <a className="underline" href={'/images/editorial/credits.html#' + story.slug}>
+          Image credits
+        </a>
         {!item && (
           <a
             className="underline"
@@ -142,8 +170,8 @@ export function Resources({ story }: { story: Story }) {
               encodeURIComponent(
                 story.title +
                   '\n\n' +
-                  [story.excerpt, story.detail?.firstBody, story.detail?.secondBody]
-                    .map((t) => '[ ] ' + t)
+                  journey(story)
+                    .map((step) => '[ ] ' + step.label + ' — ' + step.tip)
                     .join('\n\n') +
                   '\n' +
                   (story.source?.url || ''),

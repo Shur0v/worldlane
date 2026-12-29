@@ -81,7 +81,7 @@ export function SubscriptionPage() {
             <div className="subscription-photo-pair">
               <div className="subscription-photo-slot">
                 <ImageCard
-                  src="/images/home/1f6a5.png"
+                  src="/images/home/1f6a5.webp"
                   alt="WORLDLANE fashion stories"
                   aspectRatio="auto"
                   crop={{
@@ -98,7 +98,7 @@ export function SubscriptionPage() {
               </div>
               <div className="subscription-photo-slot">
                 <ImageCard
-                  src="/images/home/fc216.png"
+                  src="/images/home/fc216.webp"
                   alt="The WORLDLANE creative community"
                   aspectRatio="auto"
                 />
@@ -131,7 +131,7 @@ export function SubscriptionPage() {
             </div>
             <div className="subscription-feature-photo">
               <ImageCard
-                src="/images/home/80ac6.png"
+                src="/images/home/80ac6.webp"
                 alt="WORLDLANE style and beauty editorial"
                 aspectRatio="auto"
                 crop={{

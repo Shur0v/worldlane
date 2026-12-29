@@ -151,8 +151,8 @@ export const storiesTrends = trendCards("stories", "7860").map((a, i) =>
           ...a,
           imageLayers: [
             {
-              src: "/images/home/07987.png",
-              crop: editorialCrops["7860/07987.png"],
+              src: "/images/home/07987.webp",
+              crop: editorialCrops["7860/07987.webp"],
             },
           ],
         }

@@ -26,7 +26,7 @@ export function NewsletterContent({
     <div className="newsletter-grid">
       <div className="newsletter-art">
         <ImageCard
-          src="/images/home/9cd24.png"
+          src="/images/home/9cd24.webp"
           alt="A gallery wall of fashion and editorial photography"
           aspectRatio="auto"
           className="newsletter-image"

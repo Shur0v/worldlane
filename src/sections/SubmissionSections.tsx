@@ -1,4 +1,5 @@
 "use client";
+import { homeImageFile } from '@/src/data/homeImageFile';
 import { ImageCard } from "@/src/components/ImageCard";
 export function SubmissionPhotoPair() {
   return (
@@ -6,7 +7,7 @@ export function SubmissionPhotoPair() {
       {["1f6a5", "fc216"].map((image, i) => (
         <div className="submission-photo-slot" key={image}>
           <ImageCard imageSection="submission-photos"
-            src={`/images/home/${image}.png`}
+            src={'/images/home/' + homeImageFile(image)}
             alt={
               i === 0 ? "WORLDLANE fashion stories" : "The WORLDLANE creative community"
             }
@@ -32,7 +33,7 @@ export function SubmissionFeaturePhoto() {
   return (
     <div className="submission-feature-photo">
       <ImageCard imageSection="submission-photos"
-        src="/images/home/80ac6.png"
+        src="/images/home/80ac6.webp"
         alt="WORLDLANE style and beauty editorial"
         aspectRatio="auto"
         crop={{

@@ -87,7 +87,7 @@ export function ArticleCard({
           {article.id === 'bridal-runway' && !item.managed && (
             <Image
               className="bridal-overlay"
-              src="/images/home/a7e20.png"
+              src="/images/home/a7e20.webp"
               alt=""
               width={600}
               height={600}

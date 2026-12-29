@@ -1,0 +1,52 @@
+.work-desk .work-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  font-size: 16px;
+}
+.work-desk .work-step input {
+  flex: none;
+}
+.work-desk details:not(.sd-target) > summary {
+  font: 400 23px/1.25 var(--font-display);
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+}
+.work-desk details:not(.sd-target) > summary:after {
+  content: '+';
+  color: var(--accent);
+}
+.work-desk details[open]:not(.sd-target) > summary:after {
+  content: '−';
+}
+.work-desk .sd-report .sd-add {
+  margin-top: 12px;
+}
+.wp-country .work-stat {
+  display: block;
+  font: 400 12px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+.work-desk .sd-checks .sd-add {
+  padding: 8px 12px;
+}
+@media (max-width: 620px) {
+  .work-desk nav button {
+    line-height: 1.3;
+    overflow-wrap: normal;
+    min-width: 0;
+  }
+  .work-desk nav {
+    grid-template-columns: 1fr 1fr 1.12fr;
+    align-items: stretch;
+  }
+  .work-desk .sd-fields label {
+    min-width: 0;
+  }
+  .work-desk details:not(.sd-target) > summary {
+    font-size: 20px;
+  }
+}
