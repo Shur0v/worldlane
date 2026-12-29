@@ -1,8 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Image (Social Icon)">
-<path id="Vector" d="M19.9991 24.4444C19.9991 21.7778 18.2213 20 15.5547 20" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_2" d="M24.4436 24.4454C24.4436 19.1121 20.8881 15.5566 15.5547 15.5566" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_3" d="M15.5547 24.4545L15.5647 24.4434" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_4" d="M28 17V23C28 25.7614 25.7614 28 23 28H17C14.2386 28 12 25.7614 12 23V17C12 14.2386 14.2386 12 17 12H23C25.7614 12 28 14.2386 28 17Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:block" width="40" height="40" fill="none" overflow="visible" preserveAspectRatio="none" viewBox="0 0 40 40"><g id="Image (Social Icon)"><path id="Vector" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" d="M19.9991 24.4444C19.9991 21.7778 18.2213 20 15.5547 20"/><path id="Vector_2" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" d="M24.4436 24.4454C24.4436 19.1121 20.8881 15.5566 15.5547 15.5566"/><path id="Vector_3" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" d="M15.5547 24.4545L15.5647 24.4434"/><path id="Vector_4" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" d="M28 17V23C28 25.7614 25.7614 28 23 28H17C14.2386 28 12 25.7614 12 23V17C12 14.2386 14.2386 12 17 12H23C25.7614 12 28 14.2386 28 17Z"/></g></svg>

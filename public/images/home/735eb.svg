@@ -1,3 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="1" viewBox="0 0 200 1" fill="none" xmlns="http://www.w3.org/2000/svg">
-<line id="Divider" y1="0.5" x2="200" y2="0.5" stroke="white" stroke-opacity="0.2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:block" width="200" height="1" fill="none" overflow="visible" preserveAspectRatio="none" viewBox="0 0 200 1"><line id="Divider" x2="200" y1=".5" y2=".5" stroke="#fff" stroke-opacity=".2"/></svg>
